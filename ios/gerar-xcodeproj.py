@@ -40,7 +40,7 @@ def build_settings(extra):
     return '\n'.join(f'\t\t\t\t{k} = {v};' for k, v in extra.items())
 common = {'SDKROOT': 'iphoneos', 'IPHONEOS_DEPLOYMENT_TARGET': '16.0', 'SWIFT_VERSION': '5.0', 'ONLY_ACTIVE_ARCH': 'YES'}
 tgt = {'PRODUCT_BUNDLE_IDENTIFIER': 'com.marileostudios.racecities', 'PRODUCT_NAME': '"Race Cities"',
-       'MARKETING_VERSION': '1.0', 'CURRENT_PROJECT_VERSION': '1', 'TARGETED_DEVICE_FAMILY': '"1,2"',
+       'MARKETING_VERSION': '1.0.1', 'CURRENT_PROJECT_VERSION': '2', 'TARGETED_DEVICE_FAMILY': '"1,2"',
        'ASSETCATALOG_COMPILER_APPICON_NAME': 'AppIcon', 'CODE_SIGN_STYLE': 'Automatic',
        'GENERATE_INFOPLIST_FILE': 'NO', 'INFOPLIST_FILE': 'MarileoKart/Info.plist',
        'LD_RUNPATH_SEARCH_PATHS': '"$(inherited) @executable_path/Frameworks"', 'SWIFT_EMIT_LOC_STRINGS': 'YES'}
