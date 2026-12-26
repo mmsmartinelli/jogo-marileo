@@ -2,7 +2,8 @@
 // É AQUI que o estúdio liga/desliga os anúncios e cadastra patrocinadores.
 // Guia completo (em português): docs/ANUNCIOS.md
 //
-// IMPORTANTE: o jogo é para crianças. Mantenha as opções de "childDirected" ligadas.
+// IMPORTANTE: o jogo é livre, para toda a família. Crianças pequenas não são o alvo, mas podem jogar:
+// mantenha as opções de "childDirected" ligadas.
 
 export const ADS_CONFIG = {
   // ===== CHAVE GERAL =====
