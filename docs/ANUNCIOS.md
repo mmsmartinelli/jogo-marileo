@@ -3,6 +3,7 @@
 Este guia tem duas partes: a primeira é para quem decide (CEO, sem precisar programar); o **Apêndice técnico** no fim é para o engenheiro que liga o módulo ao jogo.
 
 > **Situação hoje:** os anúncios estão **prontos, mas DESLIGADOS** (`enabled: false`). Enquanto ninguém mudar isso, o jogo se comporta exatamente como antes — e os apps nem iniciam o SDK do Google.
+> **Plano em vigor (CEO, 25/12/2026):** sem advogado, AdMob como pessoa física, só propaganda no começo, iPhone primeiro e Android adiado. Travas e riscos aceitos: `docs/MONETIZACAO.md`, seção 0. Ligar propaganda real pede um OK próprio do CEO.
 > Os apps Android e iOS já têm o **Google AdMob** de verdade embutido (intervalo depois da corrida + "assista e ganhe"), hoje com os **IDs de TESTE** do Google. O passo a passo para trocar pelos IDs reais está na **seção 8**.
 
 ---
@@ -40,6 +41,8 @@ O estúdio vê **quantos anúncios foram mostrados** (por dia, por tipo e por pa
 2. Troque `enabled: false` por `enabled: true`.
 3. Deixe `test: true` enquanto estiver testando (anúncios de teste, sem dinheiro). Só na publicação final troque para `test: false`.
 4. Publique o jogo.
+
+**Antes de usar `test: false` (dinheiro real):** OK do CEO, política de privacidade nova no ar, formulário da loja trocado e `rewardedEnabled: false`, tudo no mesmo dia.
 
 Para testar sem abrir o jogo: abra `ads-test.html` no navegador (por um servidor local ou pelo site publicado). Há botões para disparar anúncios e uma área de registro.
 
@@ -109,7 +112,7 @@ Configurado por padrão:
 - Links de patrocinador atrás de **portão dos pais**; só aceitam `http`/`https` e abrem no navegador do aparelho.
 - Anúncio nunca aparece durante a corrida, nem ao abrir o app (o primeiro intervalo só vem depois da 2ª corrida).
 
-**Atenção legal:** jogos com crianças no público têm regras próprias na Google Play (Política para Famílias), na App Store (diretrizes 1.3 e 5.1.4) e leis como LGPD (art. 14), COPPA e ECA Digital. Antes de ligar os anúncios nos apps, confirme com o jurídico e **atualize `privacidade.html`** informando que há anúncios do Google e o que o SDK coleta (seção 6).
+**Atenção legal:** jogos com crianças no público têm regras próprias na Google Play (Política para Famílias), na App Store (diretrizes 1.3 e 5.1.4) e leis como LGPD (art. 14), COPPA e ECA Digital. O CEO decidiu seguir **sem advogado**: ninguém confirmou nossa leitura dessas regras, e os riscos aceitos estão em `docs/MONETIZACAO.md`, seção 0. Antes de ligar os anúncios nos apps, **atualize `privacidade.html`** informando que há anúncios do Google e o que o SDK coleta (seção 6).
 
 ## 6. Regras das lojas (decisões já tomadas e o que falta preencher)
 
@@ -127,12 +130,12 @@ Configurado por padrão:
   | **Dados de uso › Interação com o produto** (Product Interaction) | toques, abertura do app, vídeos vistos | Publicidade de terceiros, Análises |
   | **Localização › Localização aproximada** (Coarse Location) | estimada pelo IP (a coleta pelo GPS está desligada no código) | Publicidade de terceiros |
 
-  *Não verificado / decisão do jurídico:* "vinculado à identidade" e "usado para rastreamento". Nossa leitura: **não vinculado** e **sem rastreamento** (não pedimos ATT, anúncios sem personalização e com tratamento de criança), mas confirme antes de enviar.
+  *Não verificado por profissional (o CEO envia com a nossa leitura):* "vinculado à identidade" e "usado para rastreamento". Nossa leitura: **não vinculado** e **sem rastreamento** (não pedimos ATT, anúncios sem personalização e com tratamento de criança), mas releia as definições no próprio formulário da Apple antes de enviar.
 
 ### Google Play (Android)
 - Em **Conteúdo do app › Público-alvo e conteúdo**, se marcar faixas etárias de crianças (menos de 13), o app entra na **Política para Famílias**. Texto atual (consultado em 13/11/2026 em *support.google.com/googleplay/android-developer/answer/9893335*): quem mostra anúncios a crianças ou a usuários de idade desconhecida deve **usar apenas SDKs de anúncios autocertificados para Famílias** ("Families Self-Certified Ads SDKs"), sem anúncios baseados em interesse nem remarketing, com conteúdo adequado a crianças e seguindo os requisitos de formato.
 - **O AdMob está na lista de SDKs autocertificados** (`com.google.android.gms:play-services-ads` **19.0.0 ou mais novo**; usamos a 25.5.0 — lista em *support.google.com/googleplay/android-developer/answer/9283445*, consultada em 13/11/2026).
-- Requisitos de formato que **valem para nós**: anúncio que ocupa a tela toda precisa ter um jeito claro de fechar; **anúncios "com recompensa" ou opcionais que não podem ser fechados depois de 5 segundos são proibidos** para crianças/idade desconhecida; nada de intersticial logo ao abrir o app (o nosso só aparece entre corridas e nunca depois da 1ª). ⚠️ *Não verificado:* se todo vídeo com recompensa servido pelo AdMob a pedidos com tratamento de criança respeita o limite de 5 s. Até confirmar no AdMob, a opção mais segura é **não oferecer o "assista e ganhe" nos apps** (`rewardedEnabled: false`) — hoje o jogo ainda não tem botão de recompensa.
+- Requisitos de formato que **valem para nós**: anúncio que ocupa a tela toda precisa ter um jeito claro de fechar; **anúncios "com recompensa" ou opcionais que não podem ser fechados depois de 5 segundos são proibidos** para crianças/idade desconhecida; nada de intersticial logo ao abrir o app (o nosso só aparece entre corridas e nunca depois da 1ª). ⚠️ *Não verificado:* se todo vídeo com recompensa servido pelo AdMob a pedidos com tratamento de criança respeita o limite de 5 s. Até confirmar no AdMob, o plano é **não oferecer o "assista e ganhe"** (`rewardedEnabled: false`). Hoje o jogo não tem botão de recompensa, mas a chave ainda está `true` em `js/ads-config.js`: trocar antes de ligar a propaganda real.
 - Dados: apps só para crianças **não podem transmitir o ID de publicidade (AAID)** e, com API 33+, não devem pedir a permissão `AD_ID` — já removida.
 - **Segurança dos dados (Data safety):** segundo *developers.google.com/admob/android/privacy/play-data-disclosure* (versão 25.5.0, consultada em 13/11/2026), o SDK coleta e compartilha automaticamente, para publicidade, análises e prevenção a fraudes: **endereço IP** (localização aproximada), **interações do usuário com o produto** (abertura do app, toques, vídeos vistos), **informações de diagnóstico** (tempo de abertura, travamentos, energia) e **identificadores do dispositivo** (ID de publicidade — que no nosso app está bloqueado —, app set ID). Dados criptografados em trânsito (TLS).
 - **Nível de API:** app novo precisa de `targetSdk` 36 — já está (`compileSdk`/`targetSdk` 36, `minSdk` 24).
@@ -150,9 +153,11 @@ Retorna a sessão atual, o dia de hoje e os últimos 45 dias (guardados em `loca
 
 ## 8. Checklist do CEO — ligar o AdMob de verdade nos apps
 
-1. **Criar a conta AdMob:** <https://admob.google.com> com a conta Google do estúdio (Marileo Studios). Preencher pagamento/impostos.
+> **Agora só iPhone.** Pule o que for de Android (adiado) e o bloco Premiado (não usado).
+
+1. **Criar a conta AdMob:** <https://admob.google.com> com a conta Google do estúdio (Marileo Studios). Tipo de conta: **Individual** (pessoa física). O Google não deixa mudar o tipo depois (support.google.com/admob/answer/12835021, consultada em 26/12/2026). Preencher pagamento/impostos.
 2. **Cadastrar os 2 apps** (Apps › Adicionar app): "Race Cities" **Android** (pacote `com.marileostudios.racecities`) e "Race Cities" **iOS** (ID do pacote `com.marileostudios.racecities`). Se o app ainda não estiver publicado, escolha "não está publicado" e vincule à loja depois.
-3. Em cada app, ir em **Configurações do app** e marcar que o app é **direcionado a crianças / tratamento de criança** quando o AdMob perguntar, e em **Controles de bloqueio** escolher a classificação máxima **G**.
+3. Em cada app, ir em **Configurações do app** e marcar que o app é **direcionado a crianças / tratamento de criança** quando o AdMob perguntar, e em **Controles de bloqueio** escolher a classificação máxima **G** e bloquear apostas, álcool, namoro, política e outras categorias sensíveis.
 4. **Criar 2 blocos de anúncio por app** (Blocos de anúncios › Adicionar): **Intersticial** (nome sugerido `race_end`) e **Premiado** (nome sugerido `bonus`).
 5. **Colar os IDs:**
 
