@@ -91,7 +91,7 @@ Convenções: **[F#]** = fonte na lista do fim (consultadas em 13/11/2026, salvo
 
 - **Prós:** costuma pagar bem mais por exibição (média global US$ 8–18 de eCPM, Playwire [F6]) e o jogador escolhe ver.
 - **Contras:** para criança, o Google exige poder fechar em 5 s; ⚠️ **não verifiquei** se todo vídeo premiado servido com tratamento de criança respeita isso. Hoje **o jogo não tem botão de recompensa**. Fica fácil de ser lido como "assista para ganhar" dirigido a criança (ECA Digital art. 6º, V, veda prática publicitária "predatória, injusta ou enganosa" [F11]).
-- **Plano:** **não usar.** O jogo não tem o botão. A chave `rewardedEnabled` ainda está `true` em `js/ads-config.js`; trocar para `false` antes de ligar a propaganda real. Só reavaliar depois de confirmar com o suporte do AdMob.
+- **Plano:** **não usar.** O jogo não tem o botão. A chave `rewardedEnabled` está `false` em `js/ads-config.js` (CEO, 27/12/2026). Só reavaliar depois de confirmar com o suporte do AdMob.
 
 ### 2.3 "Remover anúncios" (compra única)
 
@@ -147,7 +147,7 @@ Acabou a corrida → o jogador toca em "Próxima" ou "Correr de novo" → aparec
 | Tipo | Quando | Situação |
 |---|---|---|
 | Intervalo (intersticial) | entre corridas | pronto |
-| Premiado | botão opcional do jogador | desligar por ora (2.2) |
+| Premiado | botão opcional do jogador | desligado (2.2) |
 | Banner | — | não usar (atrapalha o jogo, rende pouco) |
 | Cartão de patrocinador (house) | entre corridas | pronto; hoje só aparece se o Google **não** mostrar nada (`['native','house']`) |
 
@@ -162,10 +162,10 @@ Acabou a corrida → o jogador toca em "Próxima" ou "Correr de novo" → aparec
 **Pronto:** intervalo após corrida; regras de frequência, inclusive "um a cada 2 corridas"; cartão próprio com portão dos pais; AdMob nos dois apps (IDs de teste); AdSense H5 (guardado, não usado); adaptadores dos portais; estatística local; chave geral de liga/desliga.
 **Falta:**
 1. Conta AdMob real (pessoa física) e IDs do iOS; `app-ads.txt`; política de privacidade nova, sem os trechos `[CONFIRMAR]` (`docs/privacidade-checklist.md`, da seção de privacidade).
-2. `rewardedEnabled: false` antes de ligar (2.2).
-3. Teste real em aparelho com anúncios de teste (⚠️ não tenho registro de que foi feito) e conferência do formulário da App Store.
-4. **Só para patrocinador, no futuro:** contagem central e anônima (hoje `stats()` guarda os números **no aparelho de cada jogador**; ver 4.10) e regra de prioridade (hoje o patrocinador só entra se o Google falhar).
-5. Compras ("remover anúncios"): adiado.
+2. Teste real em aparelho com anúncios de teste (⚠️ não tenho registro de que foi feito) e conferência do formulário da App Store.
+3. **Só para patrocinador, no futuro:** contagem central e anônima (hoje `stats()` guarda os números **no aparelho de cada jogador**; ver 4.10) e regra de prioridade (hoje o patrocinador só entra se o Google falhar).
+4. Compras ("remover anúncios"): adiado.
+5. No app do iPhone, tirar o pré-carregamento do anúncio premiado antes de ligar: `ios/MarileoKart/GameAds.swift` (`preload`) pede um premiado ao Google mesmo sem o jogo usar, e com o ID real vazio pede o de teste.
 
 ### 3.6 Propaganda só no Brasil: como fica (código conferido em 27/12/2026)
 - **Hoje não há regra de país.** A chave `enabled` liga a propaganda para o jogo inteiro.
@@ -312,7 +312,7 @@ Sem datas fixas: cada etapa começa quando a anterior termina. Quem faz: **CEO**
 |---|---|---|
 | 1 | Versão **sem propaganda** aprovada na App Store. ⚠️ Não conferi a situação atual da revisão | CEO + Diretor |
 | 2 | Criar a conta AdMob (Individual), cadastrar o app iOS e o bloco de intervalo; classificação G e bloqueio de categorias (passo a passo em `ANUNCIOS.md`, seção 8) | CEO |
-| 3 | Colar os IDs do iOS; `rewardedEnabled: false`; trava por país pronta e testada, se a loja já estiver em outros países; testar no iPhone com `test: true` | Diretor + CEO |
+| 3 | Colar os IDs do iOS; trava por país pronta e testada, se a loja já estiver em outros países; testar no iPhone com `test: true` | Diretor + CEO |
 | 4 | Fechar a política de privacidade nova (sem `[CONFIRMAR]`) e as respostas da App Store | Privacidade + Monetização |
 | 5 | **OK do CEO para ligar.** No mesmo dia: política nova no ar, formulário da Apple trocado, `enabled: true` e `test: false`, versão nova enviada | CEO + Diretor |
 | 6 | Medir 2 a 4 semanas: valor por mil exibições, preenchimento e quantos voltam | Monetização |

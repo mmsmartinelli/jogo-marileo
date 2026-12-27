@@ -30,7 +30,7 @@ Regras de bom senso (todas ajustáveis):
 - Máximo de **8 por sessão**.
 - **Nada em salas online** (os outros jogadores ficam esperando).
 - Se o jogador "remover anúncios" (compra futura), nenhum anúncio aparece.
-- O "assista e ganhe" (anúncio com recompensa) só aparece se o jogador tocar num botão que o ofereça.
+- O "assista e ganhe" (anúncio com recompensa) está **desligado**. Se um dia voltar, só aparece se o jogador tocar num botão que o ofereça.
 - Se o anúncio falhar, estiver bloqueado ou o aparelho estiver sem internet, **o jogo segue normalmente** — nunca trava.
 
 O estúdio vê **quantos anúncios foram mostrados** (por dia, por tipo e por patrocinador) — ver seção 7.
@@ -42,7 +42,7 @@ O estúdio vê **quantos anúncios foram mostrados** (por dia, por tipo e por pa
 3. Deixe `test: true` enquanto estiver testando (anúncios de teste, sem dinheiro). Só na publicação final troque para `test: false`.
 4. Publique o jogo.
 
-**Antes de usar `test: false` (dinheiro real):** OK do CEO, política de privacidade nova no ar, formulário da loja trocado e `rewardedEnabled: false`, tudo no mesmo dia.
+**Antes de usar `test: false` (dinheiro real):** OK do CEO, política de privacidade nova no ar, formulário da loja trocado, tudo no mesmo dia.
 
 Para testar sem abrir o jogo: abra `ads-test.html` no navegador (por um servidor local ou pelo site publicado). Há botões para disparar anúncios e uma área de registro.
 
@@ -135,7 +135,7 @@ Configurado por padrão:
 ### Google Play (Android)
 - Em **Conteúdo do app › Público-alvo e conteúdo**, se marcar faixas etárias de crianças (menos de 13), o app entra na **Política para Famílias**. Texto atual (consultado em 13/11/2026 em *support.google.com/googleplay/android-developer/answer/9893335*): quem mostra anúncios a crianças ou a usuários de idade desconhecida deve **usar apenas SDKs de anúncios autocertificados para Famílias** ("Families Self-Certified Ads SDKs"), sem anúncios baseados em interesse nem remarketing, com conteúdo adequado a crianças e seguindo os requisitos de formato.
 - **O AdMob está na lista de SDKs autocertificados** (`com.google.android.gms:play-services-ads` **19.0.0 ou mais novo**; usamos a 25.5.0 — lista em *support.google.com/googleplay/android-developer/answer/9283445*, consultada em 13/11/2026).
-- Requisitos de formato que **valem para nós**: anúncio que ocupa a tela toda precisa ter um jeito claro de fechar; **anúncios "com recompensa" ou opcionais que não podem ser fechados depois de 5 segundos são proibidos** para crianças/idade desconhecida; nada de intersticial logo ao abrir o app (o nosso só aparece entre corridas e nunca depois da 1ª). ⚠️ *Não verificado:* se todo vídeo com recompensa servido pelo AdMob a pedidos com tratamento de criança respeita o limite de 5 s. Até confirmar no AdMob, o plano é **não oferecer o "assista e ganhe"** (`rewardedEnabled: false`). Hoje o jogo não tem botão de recompensa, mas a chave ainda está `true` em `js/ads-config.js`: trocar antes de ligar a propaganda real.
+- Requisitos de formato que **valem para nós**: anúncio que ocupa a tela toda precisa ter um jeito claro de fechar; **anúncios "com recompensa" ou opcionais que não podem ser fechados depois de 5 segundos são proibidos** para crianças/idade desconhecida; nada de intersticial logo ao abrir o app (o nosso só aparece entre corridas e nunca depois da 1ª). ⚠️ *Não verificado:* se todo vídeo com recompensa servido pelo AdMob a pedidos com tratamento de criança respeita o limite de 5 s. Até confirmar no AdMob, o plano é **não oferecer o "assista e ganhe"** (`rewardedEnabled: false`). Hoje o jogo não tem botão de recompensa, e a chave está `false` em `js/ads-config.js` (CEO, 27/12/2026).
 - Dados: apps só para crianças **não podem transmitir o ID de publicidade (AAID)** e, com API 33+, não devem pedir a permissão `AD_ID` — já removida.
 - **Segurança dos dados (Data safety):** segundo *developers.google.com/admob/android/privacy/play-data-disclosure* (versão 25.5.0, consultada em 13/11/2026), o SDK coleta e compartilha automaticamente, para publicidade, análises e prevenção a fraudes: **endereço IP** (localização aproximada), **interações do usuário com o produto** (abertura do app, toques, vídeos vistos), **informações de diagnóstico** (tempo de abertura, travamentos, energia) e **identificadores do dispositivo** (ID de publicidade — que no nosso app está bloqueado —, app set ID). Dados criptografados em trânsito (TLS).
 - **Nível de API:** app novo precisa de `targetSdk` 36 — já está (`compileSdk`/`targetSdk` 36, `minSdk` 24).

@@ -18,7 +18,7 @@ export const ADS_CONFIG = {
   skipFirstRace: true,     // nenhum anúncio depois da 1ª corrida da sessão
   maxPerSession: 8,        // máximo de anúncios por sessão (0 = sem limite)
   skipOnline: true,        // sem anúncio em salas online (os outros jogadores estão esperando)
-  rewardedEnabled: true,   // permite o "assista e ganhe" (só quando o jogador escolhe)
+  rewardedEnabled: false,  // "assista e ganhe" DESLIGADO (decisão do CEO, 27/12/2026); o jogo não tem esse botão
   // O jogador que "remover anúncios" (compra futura) grava localStorage 'marileo_noads' = '1'.
 
   // ===== PLATAFORMA =====
