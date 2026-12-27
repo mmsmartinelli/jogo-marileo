@@ -49,10 +49,10 @@ Em tablets dá para ligar controles Bluetooth e jogar em tela dividida.
 
 ## 🌐 Online com amigos (até 8 jogadores)
 
-Cada criança joga no **próprio celular, tablet ou computador**, todos na mesma corrida:
+Cada pessoa joga no **próprio celular, tablet ou computador**, todos na mesma corrida:
 
-1. Uma criança toca em **🌐 Online com Amigos → Criar sala**. Aparece um **código de 4 letras**.
-2. Ela toca em **📨 Convidar amigos** para mandar o código (ou o link) pelo WhatsApp.
+1. Uma pessoa toca em **🌐 Online com Amigos → Criar sala**. Aparece um **código de 4 letras**.
+2. Essa pessoa toca em **📨 Convidar amigos** para mandar o código (ou o link) pelo WhatsApp.
 3. Os amigos abrem o jogo, tocam em **Online com Amigos**, digitam o código e tocam em **Entrar**
    (quem abrir pelo link do convite já chega com o código preenchido).
 4. Quem criou a sala escolhe a cidade e as voltas e toca em **CORRER!**. As vagas que sobrarem
