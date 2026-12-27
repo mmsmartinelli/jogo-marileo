@@ -16,7 +16,7 @@ Convenções: **[F#]** = fonte na lista do fim (consultadas em 13/11/2026, salvo
 - **Quando ligar (decidido em 27/12/2026):** numa atualização, depois que a Apple aprovar a versão sem propaganda.
 - **Países:** hoje o jogo está **só na App Store do Brasil** (conferido pelo Diretor em 27/12/2026, 07:14; decisão de lançamento de 13/11/2026). O CEO disse em 27/12/2026 que quer o jogo **grátis no mundo todo**: abrir os países é uma mudança, tratada pelo Diretor com ele.
 - **Propaganda, quando ligar, só no Brasil** (CEO, 27/12/2026, no chat do Diretor). Fora do Brasil o jogo é grátis e sem propaganda.
-- **Site sem propaganda:** recomendação da Monetização; ⚠️ o CEO ainda não confirmou.
+- **Site sempre sem propaganda**, nem do Google nem de patrocinador (CEO, 27/12/2026). Já configurado: `providers.web: []`.
 - **Ligar propaganda real pede um OK próprio do CEO**, no dia. Hoje está desligada (`enabled: false`).
 
 **Como baixamos o risco sem advogado (travas fixas):**
@@ -67,7 +67,9 @@ Convenções: **[F#]** = fonte na lista do fim (consultadas em 13/11/2026, salvo
 - **COPPA (EUA, menores de 13):** regra revisada, prazo geral de adequação terminou em 22/04/2026 [F13]. Só importa se publicarmos nas lojas dos EUA. **Se os países forem abertos, passa a importar:** antes de mostrar propaganda nos EUA, rever esta regra.
 - **Publicidade infantil no Brasil:** CDC art. 37 §2º (abusiva a publicidade que se aproveita da falta de julgamento da criança) e Resolução 163/2014 do Conanda (seção 4) [F9][F10].
 
-### 2.1 Anúncio depois de cada fase (Google AdMob nos apps, AdSense H5 no site)
+### 2.1 Anúncio depois de cada fase (Google AdMob nos apps)
+
+> O AdSense no site, citado abaixo, **não será usado**: site sempre sem propaganda (CEO, 27/12/2026).
 
 - **Como é:** intervalo comercial entre corridas. Já programado e desligado.
 - **Prós:** nenhum trabalho comercial; paga sozinho; quanto mais gente joga, mais rende.
@@ -114,7 +116,7 @@ Convenções: **[F#]** = fonte na lista do fim (consultadas em 13/11/2026, salvo
 
 - **Prós:** valor por exibição pode ser maior; relacionamento local; já existe a ferramenta; funciona sem internet.
 - **Contras:** trabalho manual; audiência pequena e **sem segmentação por local** (o jogo não coleta localização); risco legal em publicidade infantil (seção 4); hoje **falta medição central** (seção 3); no app talvez conflite com regras das lojas (⚠️ não verificado).
-- **Plano:** esperar ter jogadores. Depois, piloto só no **site**, com poucos parceiros e anúncio dirigido a adultos.
+- **Plano:** esperar ter jogadores. O site é sem propaganda, então o cartão só poderia sair no **app**, depois de resposta do suporte da loja, com poucos parceiros e anúncio dirigido a adultos.
 
 ### 2.7 Portais (CrazyGames, Poki) com divisão de receita
 
@@ -157,7 +159,7 @@ Acabou a corrida → o jogador toca em "Próxima" ou "Correr de novo" → aparec
 - **Regra:** olhe receita e retenção **juntas**; mais receita com menos gente voltando é prejuízo.
 
 ### 3.5 O que já está pronto e o que falta
-**Pronto:** intervalo após corrida; regras de frequência, inclusive "um a cada 2 corridas"; cartão próprio com portão dos pais; AdMob nos dois apps (IDs de teste); AdSense H5 no site; adaptadores dos portais; estatística local; chave geral de liga/desliga.
+**Pronto:** intervalo após corrida; regras de frequência, inclusive "um a cada 2 corridas"; cartão próprio com portão dos pais; AdMob nos dois apps (IDs de teste); AdSense H5 (guardado, não usado); adaptadores dos portais; estatística local; chave geral de liga/desliga.
 **Falta:**
 1. Conta AdMob real (pessoa física) e IDs do iOS; `app-ads.txt`; política de privacidade nova, sem os trechos `[CONFIRMAR]` (`docs/privacidade-checklist.md`, da seção de privacidade).
 2. `rewardedEnabled: false` antes de ligar (2.2).
@@ -169,7 +171,7 @@ Acabou a corrida → o jogador toca em "Próxima" ou "Correr de novo" → aparec
 - **Hoje não há regra de país.** A chave `enabled` liga a propaganda para o jogo inteiro.
 - **Loja só no Brasil (situação atual):** a propaganda do app já sairia só para quem baixou na loja do Brasil, sem mexer no código.
 - **Loja aberta em outros países:** precisa da trava: ler o país da App Store do aparelho (`Storefront.countryCode`, código "BRA") [F28] e só então ligar o SDK do Google. A trava também precisa segurar o cartão próprio, que aparece quando o Google não mostra nada. Parece viável; ⚠️ **não foi feita nem testada**.
-- **Site:** não há como saber o país com segurança, por isso a recomendação é nunca ter propaganda lá. Antes de `enabled: true`, trocar `providers.web` para `[]` em `js/ads-config.js`; hoje está `['h5', 'house']` e o site ligaria junto.
+- **Site:** sempre sem propaganda (CEO, 27/12/2026), porque lá não há como saber o país com segurança. `providers.web` está `[]` em `js/ads-config.js`: mesmo com `enabled: true`, o site não mostra nada.
 
 ---
 
@@ -178,7 +180,7 @@ Acabou a corrida → o jogador toca em "Próxima" ou "Correr de novo" → aparec
 > **Guardado para depois.** Pela decisão do CEO, nada desta seção começa antes de o jogo ter jogadores. Sem advogado, as regras da 4.5 e a lista da 4.6 valem como trava: na dúvida, recusar.
 
 ### 4.1 Antes de sair vendendo
-1. Regras da 4.5 e lista da 4.6 aceitas pelo patrocinador, por escrito. Cartão só no **site**; no app, só depois de resposta do suporte da loja.
+1. Regras da 4.5 e lista da 4.6 aceitas pelo patrocinador, por escrito. Cartão só no **app** (o site é sem propaganda) e só depois de resposta do suporte da loja.
 2. Jogo publicado e com **números reais** de 2–4 semanas (jogadores ativos, anúncios por jogador).
 3. Combinar antes como fica o recibo: comércio costuma pedir nota fiscal, e o CEO recebe como pessoa física (⚠️ não verifiquei como emitir em Osasco; perguntar à prefeitura).
 4. Cartão de patrocinador testado em celular deitado (`ads-test.html`).
@@ -234,7 +236,7 @@ Cliques: `campaign.<id>.click` (só adultos que passaram pelo portão); **ao ven
   4. **Sem** comando direto à criança ("compre", "peça").
   5. **Nada** de escola/creche (anúncio dentro) e nada de coleta de dados pelo patrocinador.
   6. Nós aprovamos a arte antes e podemos tirar a qualquer momento.
-- **Sem resposta ainda:** o cartão do patrocinador dentro do app Android/iPhone fere a política Famílias (que exige SDK certificado para anúncio a criança) ou a diretriz 5.1.4 da Apple? ⚠️ **Não verifiquei**. Até lá, patrocinador só no site.
+- **Sem resposta ainda:** o cartão do patrocinador dentro do app Android/iPhone fere a política Famílias (que exige SDK certificado para anúncio a criança) ou a diretriz 5.1.4 da Apple? ⚠️ **Não verifiquei**. Até ter resposta, nenhum patrocinador: o site também é sem propaganda.
 
 ### 4.6 O que NÃO aceitar (lista fechada)
 - Bebida alcoólica, cigarro, vape, qualquer produto de uso proibido a menor.
@@ -272,7 +274,7 @@ Cliques: `campaign.<id>.click` (só adultos que passaram pelo portão); **ao ven
 ### 4.9 Modelo de contrato simples (**nenhum advogado revisou; use por sua conta**)
 > **CONTRATO DE PATROCÍNIO PUBLICITÁRIO — [rascunho]**
 > **1. Partes:** [nome completo/CPF/endereço], do estúdio Marileo Studios ("ESTÚDIO") e [Patrocinador] [razão social/CNPJ/endereço] ("PATROCINADOR").
-> **2. Objeto:** exibição de cartão de patrocinador no jogo Race Cities, em [site/app/ambos], de [data] a [data].
+> **2. Objeto:** exibição de cartão de patrocinador no aplicativo Race Cities, de [data] a [data].
 > **3. Preço e pagamento:** R$ [___] [mensais/único], até o dia [__], por [Pix/boleto]; o ESTÚDIO entrega [nota fiscal/recibo].
 > **4. Entrega:** exibições **estimadas** de até [___] no período; não há garantia de vendas, cliques ou público; se a entrega ficar abaixo de 70% do estimado, o período é prorrogado sem custo.
 > **5. Material:** o PATROCINADOR fornece o material e responde pela veracidade e por direitos de uso. O ESTÚDIO aprova a arte e pode recusar ou retirar a qualquer momento por motivo legal, de política de loja ou de segurança para crianças.
@@ -310,7 +312,7 @@ Sem datas fixas: cada etapa começa quando a anterior termina. Quem faz: **CEO**
 |---|---|---|
 | 1 | Versão **sem propaganda** aprovada na App Store. ⚠️ Não conferi a situação atual da revisão | CEO + Diretor |
 | 2 | Criar a conta AdMob (Individual), cadastrar o app iOS e o bloco de intervalo; classificação G e bloqueio de categorias (passo a passo em `ANUNCIOS.md`, seção 8) | CEO |
-| 3 | Colar os IDs do iOS; `rewardedEnabled: false`; site sem propaganda (`providers.web: []`, se confirmado); trava por país pronta e testada, se a loja já estiver em outros países; testar no iPhone com `test: true` | Diretor + CEO |
+| 3 | Colar os IDs do iOS; `rewardedEnabled: false`; trava por país pronta e testada, se a loja já estiver em outros países; testar no iPhone com `test: true` | Diretor + CEO |
 | 4 | Fechar a política de privacidade nova (sem `[CONFIRMAR]`) e as respostas da App Store | Privacidade + Monetização |
 | 5 | **OK do CEO para ligar.** No mesmo dia: política nova no ar, formulário da Apple trocado, `enabled: true` e `test: false`, versão nova enviada | CEO + Diretor |
 | 6 | Medir 2 a 4 semanas: valor por mil exibições, preenchimento e quantos voltam | Monetização |
@@ -327,11 +329,10 @@ Sem datas fixas: cada etapa começa quando a anterior termina. Quem faz: **CEO**
 ---
 
 ## 7. O que o CEO já decidiu e o que falta
-**Decidido:** propaganda só no Brasil; sem advogado; sem contador; pessoa física; só propaganda no começo; iPhone primeiro; Android adiado; patrocinador só com jogadores; propaganda real só numa atualização, depois de a versão sem propaganda ser aprovada; quer o jogo grátis no mundo todo (27/12/2026; ainda só no Brasil, abrir os países está com o Diretor).
+**Decidido:** propaganda só no Brasil; site sempre sem propaganda; sem advogado; sem contador; pessoa física; só propaganda no começo; iPhone primeiro; Android adiado; patrocinador só com jogadores; propaganda real só numa atualização, depois de a versão sem propaganda ser aprovada; quer o jogo grátis no mundo todo (27/12/2026; ainda só no Brasil, abrir os países está com o Diretor).
 
 **Falta decidir:**
-1. **Site sempre sem propaganda?** Recomendado: sim (motivo na 3.6).
-2. **Portal:** CrazyGames, Poki (pede exclusividade na web aberta) ou nenhum por enquanto? Recomendado: decidir na etapa 7.
+1. **Portal:** CrazyGames, Poki (pede exclusividade na web aberta) ou nenhum por enquanto? Recomendado: decidir na etapa 7.
 
 ---
 

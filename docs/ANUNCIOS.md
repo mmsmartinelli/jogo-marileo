@@ -17,7 +17,7 @@ Ela sabe falar com vários "fornecedores" de anúncio e escolhe o certo conforme
 | Onde o jogo roda | Quem mostra o anúncio | Se não houver anúncio |
 |---|---|---|
 | App Android / iPhone | Google AdMob (dentro do app) | Cartão de patrocinador próprio |
-| Site próprio (GitHub Pages etc.) | Google AdSense para jogos (H5) | Cartão de patrocinador próprio |
+| Site próprio (GitHub Pages etc.) | **Ninguém: site sempre sem propaganda** (CEO, 27/12/2026) | nada |
 | CrazyGames | SDK da CrazyGames | nada (portais não aceitam anúncio misturado) |
 | Poki | SDK da Poki | nada |
 
@@ -82,7 +82,7 @@ Dica comercial: sem `weight` o padrão é 1. Se só houver 1 campanha ativa, ela
 
 | Fornecedor | O que você precisa | Onde colocar |
 |---|---|---|
-| **Google AdSense (site)** | Conta AdSense aprovada para o site + ativar "Anúncios para jogos H5" (H5 Games Ads). Pegue o ID `ca-pub-XXXXXXXXXXXXXXXX`. | `js/ads-config.js` → `h5.client` |
+| **Google AdSense (site)** — não usado, site sem propaganda | Conta AdSense aprovada para o site + ativar "Anúncios para jogos H5" (H5 Games Ads). Pegue o ID `ca-pub-XXXXXXXXXXXXXXXX`. | `js/ads-config.js` → `h5.client` |
 | **Google AdMob (apps)** | Conta AdMob, um app Android e um iOS cadastrados, e 2 blocos de anúncio por app (intervalo e recompensa). | Android: `android/ads.properties` · iOS: `ios/project.yml` (linhas `ADMOB_*`). Passo a passo na seção 8. |
 | **CrazyGames** | Jogo aprovado e publicado na CrazyGames (programa de desenvolvedores). Nada a configurar: o SDK é carregado automaticamente quando o jogo roda no domínio deles. | `platform: 'crazygames'` só se quiser forçar |
 | **Poki** | Jogo aprovado pela Poki. Idem: automático no domínio deles. | `platform: 'poki'` só se quiser forçar |
@@ -96,14 +96,14 @@ providers: {
   native:     ['native', 'house'],
   crazygames: ['crazygames'],
   poki:       ['poki'],
-  web:        ['h5', 'house'],
+  web:        [],   // site sempre sem propaganda
 }
 ```
 
 ## 5. Segurança para crianças
 
 Configurado por padrão:
-- **Site (AdSense):** tratamento voltado a crianças (`childDirected: true` → `data-tag-for-child-directed-treatment`), menores de idade (`underAgeOfConsent: true`), **anúncios não personalizados** (`nonPersonalized: true`) e `data-ad-frequency-hint` = 60 s. A **classificação "G"** do site é escolhida no **painel do AdSense** (Bloqueio de controles > conteúdo sensível/categorias) — faça isso manualmente.
+- **Site (AdSense, não usado; o site é sem propaganda):** tratamento voltado a crianças (`childDirected: true` → `data-tag-for-child-directed-treatment`), menores de idade (`underAgeOfConsent: true`), **anúncios não personalizados** (`nonPersonalized: true`) e `data-ad-frequency-hint` = 60 s. A **classificação "G"** do site é escolhida no **painel do AdSense** (Bloqueio de controles > conteúdo sensível/categorias) — faça isso manualmente.
 - **Apps (AdMob):** todo pedido de anúncio sai com **tratamento de criança** (`AgeRestrictedTreatment.CHILD`, que o Google criou para substituir `tagForChildDirectedTreatment` + `tagForUnderAgeOfConsent` — mesmo efeito, os nomes antigos estão obsoletos), **sem personalização** (`PublisherPrivacyPersonalizationState.DISABLED`) e **classificação máxima G**. Isso está no código dos apps e vale mesmo que alguém mude o painel do AdMob.
 - **Android:** o app **não usa o ID de publicidade** (a permissão `AD_ID` é removida do manifesto), nem os IDs/tópicos/atribuição do Privacy Sandbox.
 - **iOS:** o app **não pede permissão de rastreamento** (sem a janela "Permitir que o app rastreie…", sem IDFA) e desliga a localização aproximada do SDK.
@@ -365,6 +365,7 @@ Por que não `setTagForChildDirectedTreatment` / `tagForUnderAgeOfConsent`: nas 
 | Recompensa (rewarded) | `ca-app-pub-3940256099942544/5224354917` | `ca-app-pub-3940256099942544/1712485313` |
 
 ## D. Detalhes do adaptador H5 (AdSense)
+**Não usado:** o site é sem propaganda (`providers.web: []`). O código fica guardado.
 Segue a "Ad Placement API": `adBreak({type:'next', name, beforeAd, afterAd, adBreakDone})` para intervalos entre corridas e `type:'reward'` com `beforeReward(showAdFn)`/`adViewed`/`adDismissed` para recompensa; `adConfig({preloadAdBreaks:'on', sound})`. O script é inserido com `data-ad-client`, `data-adbreak-test="on"` (quando `test:true`), `data-tag-for-child-directed-treatment="1"`, `data-tag-for-age-treatment="1"` (nome novo; o Google avisa no console que o antigo está obsoleto), `data-tag-for-under-age-of-consent="1"` e `data-ad-frequency-hint`. Pré-requisito: o site precisa estar aprovado no AdSense com H5 Games Ads.
 
 ## E. Testes
