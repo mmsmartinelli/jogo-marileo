@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Race Cities">
-  <meta name="description" content="Race Cities: corrida maluca de karts pelas cidades do mundo, da Marileo Studios.">
+  <meta name="description" content="Race Cities: corrida maluca de karts pelas cidades do mundo, da Marileo Studios." data-i18n-content="h.desc">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -37,44 +37,45 @@
 
   <!-- Carregando -->
   <section id="loading" class="screen active">
-    <img class="cover" src="icons/icon-512.png" alt="Leo e Mari nos karts do Race Cities">
+    <img class="cover" src="icons/icon-512.png" alt="Leo e Mari nos karts do Race Cities" data-i18n-alt="h.coverAlt">
     <div class="loadbar"><i id="loadfill"></i></div>
-    <p id="loadtext">Preparando as cidades...</p>
+    <p id="loadtext" data-i18n="h.loading">Preparando as cidades...</p>
   </section>
 
   <!-- Tela inicial -->
   <section id="title" class="screen">
     <div class="logo"><span>RACE</span><b>CITIES</b></div>
-    <p class="tagline">Corrida maluca pelas cidades do mundo!</p>
+    <p class="tagline" data-i18n="h.tagline">Corrida maluca pelas cidades do mundo!</p>
     <div class="menu">
-      <button class="big" data-mode="gp">🏆 Grande Prêmio</button>
-      <button class="big" data-mode="race">🏁 Corrida Rápida</button>
-      <button class="big" data-mode="tt">⏱️ Contra o Relógio</button>
-      <button class="big online-btn" id="onlineBtn">🌐 Online com Amigos</button>
-      <button class="mid" data-go="howto">❓ Como Jogar</button>
-      <button class="mid" id="apkBtn" hidden>📱 Baixar o app para Android</button>
+      <button class="big" data-mode="gp" data-i18n="mode.gp">🏆 Grande Prêmio</button>
+      <button class="big" data-mode="race" data-i18n="mode.race">🏁 Corrida Rápida</button>
+      <button class="big" data-mode="tt" data-i18n="mode.tt">⏱️ Contra o Relógio</button>
+      <button class="big online-btn" id="onlineBtn" data-i18n="h.online">🌐 Online com Amigos</button>
+      <button class="mid" data-go="howto" data-i18n="h.howtoBtn">❓ Como Jogar</button>
+      <button class="mid" id="apkBtn" hidden data-i18n="h.apk">📱 Baixar o app para Android</button>
     </div>
-    <p class="hint">Até 4 jogadores na mesma tela • Teclado ou controles (gamepad) • <kbd>M</kbd> liga/desliga o som</p>
+    <p class="hint" data-i18n="h.titleHint">Até 4 jogadores na mesma tela • Teclado ou controles (gamepad) • <kbd>M</kbd> liga/desliga o som</p>
+    <div class="langpick" id="langPick" role="group" aria-label="Idioma" data-i18n-aria="h.langAria"><button data-lang="pt" lang="pt-BR" aria-label="Português">PT</button><button data-lang="en" lang="en" aria-label="English">EN</button></div>
   </section>
 
   <!-- Configuração da corrida: em tela pequena vira 2 passos (Pilotos → Pista); em tela grande fica tudo junto -->
   <section id="setup" class="screen">
     <div class="panel wide fit" id="setupPanel" data-all="(min-height: 700px) and (min-width: 900px)">
       <div class="phead">
-        <h2 id="setupTitle">Corrida Rápida</h2>
+        <h2 id="setupTitle" data-i18n="h.setupTitle">Corrida Rápida</h2>
         <div class="tabs" id="setupTabs">
-          <button data-tab="players">1 · Pilotos</button><button data-tab="track">2 · Pista</button>
+          <button data-tab="players" data-i18n="h.tabPlayers">1 · Pilotos</button><button data-tab="track" data-i18n="h.tabTrack">2 · Pista</button>
         </div>
       </div>
 
       <div class="pbody">
         <div class="pane pane-players" data-pane="players">
           <div class="prow">
-            <label>Jogadores</label>
+            <label data-i18n="h.players">Jogadores</label>
             <div class="seg" id="playerCount">
               <button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button>
             </div>
-            <p class="hint long-hint">Cada jogador troca de personagem com os <b>próprios controles</b> (esquerda/direita) ou nas setas.</p>
+            <p class="hint long-hint" data-i18n="h.playersHint">Cada jogador troca de personagem com os <b>próprios controles</b> (esquerda/direita) ou nas setas.</p>
           </div>
           <div id="playerCards" class="cards"></div>
         </div>
@@ -87,7 +88,7 @@
               <div class="cuphead">
                 <b id="cupName" class="cupname"></b>
                 <div id="infPick" class="infpick" hidden>
-                  <button id="infPrev" aria-label="Copa anterior">◀</button><b id="infName">Copa 1</b><button id="infNext" aria-label="Próxima copa">▶</button>
+                  <button id="infPrev" aria-label="Copa anterior" data-i18n-aria="h.prevCup">◀</button><b id="infName">Copa 1</b><button id="infNext" aria-label="Próxima copa" data-i18n-aria="h.nextCup">▶</button>
                   <span id="infInfo"></span>
                 </div>
               </div>
@@ -96,21 +97,21 @@
           </div>
           <div class="opts">
             <div>
-              <label>Voltas</label>
+              <label data-i18n="h.laps">Voltas</label>
               <div class="seg" id="lapCount">
                 <button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="5">5</button>
               </div>
             </div>
             <div id="diffBox">
-              <label>Dificuldade</label>
+              <label data-i18n="h.difficulty">Dificuldade</label>
               <div class="seg" id="difficulty">
-                <button data-n="0">Fácil</button><button data-n="1">Normal</button><button data-n="2">Difícil</button>
+                <button data-n="0" data-i18n="diff.0">Fácil</button><button data-n="1" data-i18n="diff.1">Normal</button><button data-n="2" data-i18n="diff.2">Difícil</button>
               </div>
             </div>
             <div>
-              <label>Acelerar sozinho</label>
+              <label data-i18n="h.autoAccel">Acelerar sozinho</label>
               <div class="seg" id="autoAccel">
-                <button data-n="1">Sim</button><button data-n="0">Não</button>
+                <button data-n="1" data-i18n="h.yes">Sim</button><button data-n="0" data-i18n="h.no">Não</button>
               </div>
             </div>
           </div>
@@ -118,9 +119,9 @@
       </div>
 
       <div class="actions">
-        <button class="mid ghost" id="setupBack">⬅ Voltar</button>
-        <button class="big go" id="setupNext">Escolher pista ▶</button>
-        <button class="big go" id="startBtn">CORRER! 🏁</button>
+        <button class="mid ghost" id="setupBack" data-i18n="nav.back">⬅ Voltar</button>
+        <button class="big go" id="setupNext" data-i18n="h.pickTrack">Escolher pista ▶</button>
+        <button class="big go" id="startBtn" data-i18n="h.go">CORRER! 🏁</button>
       </div>
     </div>
   </section>
@@ -128,11 +129,11 @@
   <!-- Online com amigos -->
   <section id="online" class="screen">
     <div class="panel wide fit" id="onPanel" data-all="(min-height: 700px) and (min-width: 900px)">
-      <button class="back-top" id="onTopBack" hidden aria-label="Voltar">⬅ Menu</button>
+      <button class="back-top" id="onTopBack" hidden aria-label="Voltar" data-i18n-aria="h.backAria" data-i18n="nav.menu">⬅ Menu</button>
       <div class="phead">
-        <h2>🌐 Online com Amigos</h2>
+        <h2 data-i18n="h.online">🌐 Online com Amigos</h2>
         <div class="tabs" id="onTabs" hidden>
-          <button data-tab="room">👥 Sala</button><button data-tab="track">🗺️ Pista</button>
+          <button data-tab="room" data-i18n="h.tabRoom">👥 Sala</button><button data-tab="track" data-i18n="h.tabRoomTrack">🗺️ Pista</button>
         </div>
       </div>
 
@@ -140,35 +141,35 @@
         <div class="on-me" data-pane="room">
           <img id="onPortrait" class="on-portrait" alt="">
           <div class="on-me-fields">
-            <div class="pick"><button id="onPrev" aria-label="Personagem anterior">◀</button><div><div class="cname" id="onCharName"></div><div id="onSpecies" class="on-species"></div></div><button id="onNext" aria-label="Próximo personagem">▶</button></div>
-            <label for="onName">Seu nome</label>
-            <input id="onName" maxlength="12" autocomplete="off" placeholder="Seu nome">
+            <div class="pick"><button id="onPrev" aria-label="Personagem anterior" data-i18n-aria="h.prevChar">◀</button><div><div class="cname" id="onCharName"></div><div id="onSpecies" class="on-species"></div></div><button id="onNext" aria-label="Próximo personagem" data-i18n-aria="h.nextChar">▶</button></div>
+            <label for="onName" data-i18n="h.yourName">Seu nome</label>
+            <input id="onName" maxlength="12" autocomplete="off" placeholder="Seu nome" data-i18n-ph="h.yourName">
           </div>
         </div>
 
         <div id="onStart" class="on-step">
           <div class="on-choices">
             <div class="box">
-              <h3>Criar uma sala</h3>
-              <p>Você escolhe a cidade e manda o código para os amigos.</p>
-              <button class="big go" id="onCreate">✨ Criar sala</button>
+              <h3 data-i18n="h.createTitle">Criar uma sala</h3>
+              <p data-i18n="h.createText">Você escolhe a cidade e manda o código para os amigos.</p>
+              <button class="big go" id="onCreate" data-i18n="h.createBtn">✨ Criar sala</button>
             </div>
             <div class="box">
-              <h3>Entrar numa sala</h3>
-              <p>Digite o código de 4 letras do amigo.</p>
-              <input id="onCode" class="on-code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CÓDIGO">
-              <button class="big" id="onJoin">🚪 Entrar</button>
+              <h3 data-i18n="h.joinTitle">Entrar numa sala</h3>
+              <p data-i18n="h.joinText">Digite o código de 4 letras do amigo.</p>
+              <input id="onCode" class="on-code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CÓDIGO" data-i18n-ph="h.codePh">
+              <button class="big" id="onJoin" data-i18n="h.joinBtn">🚪 Entrar</button>
             </div>
           </div>
-          <p class="hint">Até 8 amigos, cada um no seu aparelho. Todos precisam de internet.</p>
+          <p class="hint" data-i18n="h.onlineHint">Até 8 amigos, cada um no seu aparelho. Todos precisam de internet.</p>
         </div>
 
         <div id="onLobby" class="on-step" hidden>
           <div class="on-roompane" data-pane="room">
             <div class="on-room">
-              <span>Código da sala</span>
+              <span data-i18n="h.roomCode">Código da sala</span>
               <b id="onRoomCode">----</b>
-              <button class="mid" id="onShare">📨 Convidar amigos</button>
+              <button class="mid" id="onShare" data-i18n="h.invite">📨 Convidar amigos</button>
             </div>
             <div id="onPlayers" class="on-players"></div>
             <p class="hint" id="onWait"></p>
@@ -178,17 +179,17 @@
               <div class="gridbox"><div id="onTracks" class="tracks grid" data-ratio="1.6"></div></div>
             </div>
             <div class="opts">
-              <div><label>Voltas</label><div class="seg" id="onLaps"><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="5">5</button></div></div>
-              <div><label>Computador</label><div class="seg" id="onDiff"><button data-n="0">Fácil</button><button data-n="1">Normal</button><button data-n="2">Difícil</button></div></div>
+              <div><label data-i18n="h.laps">Voltas</label><div class="seg" id="onLaps"><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button><button data-n="5">5</button></div></div>
+              <div><label data-i18n="h.computer">Computador</label><div class="seg" id="onDiff"><button data-n="0" data-i18n="diff.0">Fácil</button><button data-n="1" data-i18n="diff.1">Normal</button><button data-n="2" data-i18n="diff.2">Difícil</button></div></div>
             </div>
           </div>
         </div>
       </div>
 
       <div class="actions">
-        <button class="mid ghost" id="onBack">⬅ Voltar</button>
-        <button class="mid ghost" id="onLeave" hidden>🚪 Sair da sala</button>
-        <button class="big go" id="onGo" hidden>CORRER! 🏁</button>
+        <button class="mid ghost" id="onBack" data-i18n="nav.back">⬅ Voltar</button>
+        <button class="mid ghost" id="onLeave" hidden data-i18n="h.leaveRoom">🚪 Sair da sala</button>
+        <button class="big go" id="onGo" hidden data-i18n="h.go">CORRER! 🏁</button>
       </div>
     </div>
   </section>
@@ -197,16 +198,16 @@
   <!-- Aviso de segurança do modo online (primeira vez em cada aparelho) -->
   <div id="onSafety" class="on-safety" hidden role="dialog" aria-modal="true" aria-labelledby="onSafetyTitle">
     <div class="panel">
-      <h2 id="onSafetyTitle">🛡️ Jogue online com segurança</h2>
+      <h2 id="onSafetyTitle" data-i18n="h.safeTitle">🛡️ Jogue online com segurança</h2>
       <ul class="safety-list">
-        <li>Só jogue online com <b>amigos e família que você conhece</b>.</li>
-        <li><b>Não há chat</b>: ninguém escreve para você no jogo.</li>
-        <li>Use só um <b>apelido</b>. Não coloque nome completo, endereço, telefone nem escola.</li>
-        <li>Se aparecer algo estranho, <b>saia da sala</b> e <b>chame um adulto</b>.</li>
+        <li data-i18n="h.safe1">Só jogue online com <b>amigos e família que você conhece</b>.</li>
+        <li data-i18n="h.safe2"><b>Não há chat</b>: ninguém escreve para você no jogo.</li>
+        <li data-i18n="h.safe3">Use só um <b>apelido</b>. Não coloque nome completo, endereço, telefone nem escola.</li>
+        <li data-i18n="h.safe4">Se aparecer algo estranho, <b>saia da sala</b> e <b>chame um adulto</b>.</li>
       </ul>
       <div class="actions">
-        <button class="mid ghost" id="onSafetyBack">⬅ Voltar</button>
-        <button class="big go" id="onSafetyOk">Entendi 👍</button>
+        <button class="mid ghost" id="onSafetyBack" data-i18n="nav.back">⬅ Voltar</button>
+        <button class="big go" id="onSafetyOk" data-i18n="h.safeOk">Entendi 👍</button>
       </div>
     </div>
   </div>
@@ -214,9 +215,9 @@
   <!-- Pinturas do kart: quadro grande para escolher (cada pintura mostra o nome e o que falta para liberar) -->
   <div id="paintPick" class="on-safety paint-pick" hidden role="dialog" aria-modal="true" aria-labelledby="paintTitle">
     <div class="panel">
-      <h2 id="paintTitle">🎨 Pintura do kart</h2>
+      <h2 id="paintTitle" data-i18n="h.paintTitle">🎨 Pintura do kart</h2>
       <div id="paintGrid" class="paintgrid"></div>
-      <div class="actions"><button class="big go" id="paintOk">Pronto 👍</button></div>
+      <div class="actions"><button class="big go" id="paintOk" data-i18n="h.done">Pronto 👍</button></div>
     </div>
   </div>
 
@@ -224,72 +225,72 @@
   <section id="howto" class="screen">
     <div class="panel wide fit" id="howPanel">
       <div class="phead">
-        <h2>Como Jogar</h2>
+        <h2 data-i18n="h.howTitle">Como Jogar</h2>
         <div class="tabs" id="howTabs">
-          <button data-tab="ctrl">🎮 Controles</button><button data-tab="items">🎁 Itens</button><button data-tab="tips">🏁 Dicas</button><button data-tab="safe">🛡️ Segurança</button>
+          <button data-tab="ctrl" data-i18n="h.howCtrl">🎮 Controles</button><button data-tab="items" data-i18n="h.howItems">🎁 Itens</button><button data-tab="tips" data-i18n="h.howTips">🏁 Dicas</button><button data-tab="safe" data-i18n="h.howSafe">🛡️ Segurança</button>
         </div>
       </div>
       <div class="pbody howbody">
         <div class="box how-ctrl" data-pane="ctrl">
           <div class="how-touch">
-            <p><b>📱 No celular:</b> arraste o dedo no lado esquerdo da tela para virar. Os botões do lado direito aceleram, freiam, derrapam e usam itens.</p>
-            <p><b>🎮 Controles:</b> os jogadores 3 e 4 usam controles (gamepads) USB ou Bluetooth. Aperte um botão do controle para ele ser reconhecido.</p>
+            <p data-i18n="h.howTouch"><b>📱 No celular:</b> arraste o dedo no lado esquerdo da tela para virar. Os botões do lado direito aceleram, freiam, derrapam e usam itens.</p>
+            <p data-i18n="h.howPads"><b>🎮 Controles:</b> os jogadores 3 e 4 usam controles (gamepads) USB ou Bluetooth. Aperte um botão do controle para ele ser reconhecido.</p>
           </div>
           <table class="keys">
-            <tr><th></th><th>Jogador 1</th><th>Jogador 2</th><th>Controle</th></tr>
-            <tr><td>Acelerar</td><td><kbd>W</kbd></td><td><kbd>↑</kbd></td><td>A / RT</td></tr>
-            <tr><td>Frear / Ré</td><td><kbd>S</kbd></td><td><kbd>↓</kbd></td><td>B / LT</td></tr>
-            <tr><td>Virar</td><td><kbd>A</kbd> <kbd>D</kbd></td><td><kbd>←</kbd> <kbd>→</kbd></td><td>Analógico</td></tr>
-            <tr><td>Usar item</td><td><kbd>Espaço</kbd></td><td><kbd>Enter</kbd></td><td>X / LB</td></tr>
-            <tr><td>Derrapar</td><td><kbd>Shift</kbd> esq.</td><td><kbd>Shift</kbd> dir. / <kbd>0</kbd></td><td>RB / Y</td></tr>
-            <tr><td>Pausar</td><td colspan="2"><kbd>Esc</kbd> ou <kbd>P</kbd></td><td>Start</td></tr>
+            <tr><th></th><th data-i18n="h.player1">Jogador 1</th><th data-i18n="h.player2">Jogador 2</th><th data-i18n="h.thPad">Controle</th></tr>
+            <tr><td data-i18n="h.kGas">Acelerar</td><td><kbd>W</kbd></td><td><kbd>↑</kbd></td><td>A / RT</td></tr>
+            <tr><td data-i18n="h.kBrake">Frear / Ré</td><td><kbd>S</kbd></td><td><kbd>↓</kbd></td><td>B / LT</td></tr>
+            <tr><td data-i18n="h.kSteer">Virar</td><td><kbd>A</kbd> <kbd>D</kbd></td><td><kbd>←</kbd> <kbd>→</kbd></td><td data-i18n="h.kStick">Analógico</td></tr>
+            <tr><td data-i18n="h.kItem">Usar item</td><td data-i18n="h.kSpace"><kbd>Espaço</kbd></td><td><kbd>Enter</kbd></td><td>X / LB</td></tr>
+            <tr><td data-i18n="h.kDrift">Derrapar</td><td data-i18n="h.kShiftL"><kbd>Shift</kbd> esq.</td><td data-i18n="h.kShiftR"><kbd>Shift</kbd> dir. / <kbd>0</kbd></td><td>RB / Y</td></tr>
+            <tr><td data-i18n="h.kPause">Pausar</td><td colspan="2" data-i18n="h.kPauseKeys"><kbd>Esc</kbd> ou <kbd>P</kbd></td><td>Start</td></tr>
           </table>
         </div>
         <div class="box" data-pane="items">
           <ul class="items">
-            <li><b>⚡ Turbo</b>: dispara para frente!</li>
-            <li><b>⚡⚡⚡ Turbo Triplo</b>: três turbos seguidos.</li>
-            <li><b>🛡️ Escudo</b>: protege de uma pegadinha.</li>
-            <li><b>⭐ Estrela</b>: invencível e super rápido.</li>
-            <li><b>🍌 Banana</b>: pegadinha deixada para trás.</li>
-            <li><b>🛢️ Óleo</b>: poça escorregadia.</li>
-            <li><b>🎁 Caixa Falsa</b>: parece surpresa, mas é pegadinha!</li>
-            <li><b>🚀 Foguete</b>: persegue quem está na sua frente.</li>
-            <li><b>🦑 Tinta de Lula</b>: suja a tela de quem está na frente.</li>
+            <li data-i18n="h.iTurbo"><b>⚡ Turbo</b>: dispara para frente!</li>
+            <li data-i18n="h.iTurbo3"><b>⚡⚡⚡ Turbo Triplo</b>: três turbos seguidos.</li>
+            <li data-i18n="h.iShield"><b>🛡️ Escudo</b>: protege de uma pegadinha.</li>
+            <li data-i18n="h.iStar"><b>⭐ Estrela</b>: invencível e super rápido.</li>
+            <li data-i18n="h.iBanana"><b>🍌 Banana</b>: pegadinha deixada para trás.</li>
+            <li data-i18n="h.iOil"><b>🛢️ Óleo</b>: poça escorregadia.</li>
+            <li data-i18n="h.iBox"><b>🎁 Caixa Falsa</b>: parece surpresa, mas é pegadinha!</li>
+            <li data-i18n="h.iRocket"><b>🚀 Foguete</b>: persegue quem está na sua frente.</li>
+            <li data-i18n="h.iInk"><b>🦑 Tinta de Lula</b>: suja a tela de quem está na frente.</li>
           </ul>
         </div>
         <div class="box" data-pane="tips">
           <ul class="tips">
-            <li><b>Derrape</b> nas curvas: as faíscas ficam <span style="color:#5cf">azuis</span>, <span style="color:#fa3">laranjas</span> e <span style="color:#d6f">roxas</span>. Solte para ganhar turbo!</li>
-            <li><b>Largada turbo:</b> acelere quando aparecer o <b>2</b> na contagem.</li>
-            <li><b>Moedas 🪙</b> deixam seu kart mais rápido (até 10).</li>
-            <li><b>Setas amarelas</b> dão turbo e <b>rampas</b> fazem voar. Derrape no ar para uma <b>manobra</b>!</li>
-            <li>Cuidado com <b>táxis, ônibus, camelos, cangurus</b>, hidrantes jorrando e bandos de pombos!</li>
-            <li>Cada cidade tem <b>3 desafios ⭐</b>. Complete todos e dê a volta ao mundo!</li>
+            <li data-i18n="h.t1"><b>Derrape</b> nas curvas: as faíscas ficam <span style="color:#5cf">azuis</span>, <span style="color:#fa3">laranjas</span> e <span style="color:#d6f">roxas</span>. Solte para ganhar turbo!</li>
+            <li data-i18n="h.t2"><b>Largada turbo:</b> acelere quando aparecer o <b>2</b> na contagem.</li>
+            <li data-i18n="h.t3"><b>Moedas 🪙</b> deixam seu kart mais rápido (até 10).</li>
+            <li data-i18n="h.t4"><b>Setas amarelas</b> dão turbo e <b>rampas</b> fazem voar. Derrape no ar para uma <b>manobra</b>!</li>
+            <li data-i18n="h.t5">Cuidado com <b>táxis, ônibus, camelos, cangurus</b>, hidrantes jorrando e bandos de pombos!</li>
+            <li data-i18n="h.t6">Cada cidade tem <b>3 desafios ⭐</b>. Complete todos e dê a volta ao mundo!</li>
           </ul>
         </div>
         <div class="box howsafe" data-pane="safe">
-          <h3>🛡️ Jogue online com segurança</h3>
+          <h3 data-i18n="h.safeTitle">🛡️ Jogue online com segurança</h3>
           <ul class="safety-list">
-            <li>Só jogue online com <b>amigos e família que você conhece</b>.</li>
-            <li><b>Não há chat</b>: ninguém escreve para você no jogo.</li>
-            <li>Use só um <b>apelido</b>. Não coloque nome completo, endereço, telefone nem escola.</li>
-            <li>Se aparecer algo estranho, <b>saia da sala</b> e <b>chame um adulto</b>.</li>
+            <li data-i18n="h.safe1">Só jogue online com <b>amigos e família que você conhece</b>.</li>
+            <li data-i18n="h.safe2"><b>Não há chat</b>: ninguém escreve para você no jogo.</li>
+            <li data-i18n="h.safe3">Use só um <b>apelido</b>. Não coloque nome completo, endereço, telefone nem escola.</li>
+            <li data-i18n="h.safe4">Se aparecer algo estranho, <b>saia da sala</b> e <b>chame um adulto</b>.</li>
           </ul>
         </div>
       </div>
-      <div class="actions"><button class="big" data-go="title">Entendi! 👍</button></div>
+      <div class="actions"><button class="big" data-go="title" data-i18n="h.howOk">Entendi! 👍</button></div>
     </div>
   </section>
 
   <!-- Pausa -->
   <section id="pause" class="screen overlay">
     <div class="panel">
-      <h2>Pausado</h2>
+      <h2 data-i18n="h.paused">Pausado</h2>
       <div class="menu">
-        <button class="big" id="resumeBtn">▶ Continuar</button>
-        <button class="mid" id="restartBtn">🔄 Reiniciar corrida</button>
-        <button class="mid ghost" id="quitBtn">🏠 Sair para o menu</button>
+        <button class="big" id="resumeBtn" data-i18n="h.resume">▶ Continuar</button>
+        <button class="mid" id="restartBtn" data-i18n="h.restart">🔄 Reiniciar corrida</button>
+        <button class="mid ghost" id="quitBtn" data-i18n="h.quit">🏠 Sair para o menu</button>
       </div>
     </div>
   </section>
@@ -298,8 +299,8 @@
   <section id="results" class="screen overlay">
     <div class="panel wide" id="resPanel">
       <div class="phead">
-        <h2 id="resultsTitle">Resultado</h2>
-        <div class="tabs" id="resTabs"><button data-tab="table">🏁 Classificação</button><button data-tab="chal">⭐ Desafios</button></div>
+        <h2 id="resultsTitle" data-i18n="h.result">Resultado</h2>
+        <div class="tabs" id="resTabs"><button data-tab="table" data-i18n="h.tabTable">🏁 Classificação</button><button data-tab="chal" data-i18n="h.tabChal">⭐ Desafios</button></div>
       </div>
       <div class="resultsgrid">
         <table id="resultsTable" class="standings" data-pane="table"></table>
@@ -312,7 +313,7 @@
   <!-- Pódio -->
   <section id="podium" class="screen overlay">
     <div class="panel wide">
-      <h2 id="podiumTitle">🏆 Campeões da Copa! 🏆</h2>
+      <h2 id="podiumTitle" data-i18n="h.podium">🏆 Campeões da Copa! 🏆</h2>
       <p class="hint podium-note" id="podiumNote" hidden></p>
       <div class="podwrap">
         <div id="podiumBox" class="podium"></div>
@@ -323,8 +324,9 @@
   </section>
 
   <div id="toast"></div>
-  <div id="rotate"><b>📱</b>Gire o celular para jogar deitado</div>
+  <div id="rotate" data-i18n="h.rotate"><b>📱</b>Gire o celular para jogar deitado</div>
 
+  <script type="module" src="js/textos.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

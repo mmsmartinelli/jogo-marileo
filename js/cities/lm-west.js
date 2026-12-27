@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { box, cyl, cone, sphere, geo, bar, beam, lathe, archWallGeo, frustumGeo, gableGeo, remapUV, latticeTower, crenellate, person, SKINS, SHIRTS } from './common.js';
 import { modelMeshes } from '../models/modelo.js';
 import CRISTO from '../models/cristo.js';
+import { t as frase } from '../textos.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const flag = (ctx, g, x, y, z, cols, w = 6, h = 4, vertical = true) => {
@@ -133,10 +134,11 @@ export const LANDMARKS_A = {
   letreiros: {
     w: 56, d: 34,
     build(ctx, g) {
+      const names = frase('signs.ny');
       const ads = [
-        ['SUCO DO LEÃO', '#ff7a1a', '#fff8d0'], ['PIPOCA DA MARI', '#ff5fb0', '#ffffff'], ['TURBO BURGER', '#d6202a', '#ffd23f'],
-        ['SORVETE ESTRELA', '#2f7bff', '#ffffff'], ['CINEMA DO PIPO', '#20b86a', '#ffffff'], ['TEATRO DO REX', '#8b5cf6', '#b6f03a'],
-        ['RACE CITIES', '#111122', '#ffd23f'], ['PIZZA DO TUTI', '#ffc21a', '#d6202a'],
+        [names[0], '#ff7a1a', '#fff8d0'], [names[1], '#ff5fb0', '#ffffff'], [names[2], '#d6202a', '#ffd23f'],
+        [names[3], '#2f7bff', '#ffffff'], [names[4], '#20b86a', '#ffffff'], [names[5], '#8b5cf6', '#b6f03a'],
+        [names[6], '#111122', '#ffd23f'], [names[7], '#ffc21a', '#d6202a'],
       ];
       g.add(geo(new THREE.PlaneGeometry(56, 34).rotateX(-Math.PI / 2), ctx.P(0x4a4a52, 'flat'), 0, 0.1, 0));
       const dark = ctx.P(0x2a2c36);
@@ -152,7 +154,7 @@ export const LANDMARKS_A = {
         }
       }
       // letreiro corrido largo e escada vermelha brilhante no meio da praça
-      const t = ctx.sign('★ RACE CITIES ★ VOLTA AO MUNDO ★', 30, 3, { bg: '#111122', fg: '#4be38f' });
+      const t = ctx.sign(frase('sign.ticker'), 30, 3, { bg: '#111122', fg: '#4be38f' });
       t.position.set(0, 6, 4); g.add(t);
       for (let s = 0; s < 6; s++) g.add(box(10, 0.6, 1.4, ctx.P(0xff2a3a, 'neon'), 0, 0.3 + s * 0.6, 12 - s * 1.4));
       for (let p = 0; p < 8; p++) g.add(person(ctx.mats, -20 + p * 5.5, 13 + (p % 2) * 2, SHIRTS[p % 6], SKINS[p % 4]));
@@ -386,7 +388,7 @@ export const LANDMARKS_A = {
       }
       g.add(box(W + 1, 1.6, D + 3, ctx.P(0xd8ccb0), 0, 25.6, 0));
       for (const fz of [-1, 1]) {
-        const s = ctx.sign('ROMA', 16, 4.5, { bg: '#e8dcc0', fg: '#6a5a40', stroke: false, frame: false, font: 'Georgia, serif' });
+        const s = ctx.sign(frase('sign.rome'), 16, 4.5, { bg: '#e8dcc0', fg: '#6a5a40', stroke: false, frame: false, font: 'Georgia, serif' });
         s.position.set(0, 31, fz * (D / 2 + 0.25)); s.rotation.y = fz > 0 ? 0 : Math.PI; g.add(s);
       }
       for (const s of [-1, 1]) { const st = person(ctx.mats, 0, 0, 0xf2ead8, 0xf2ead8, 1.6); st.position.set(s * (a + 8), H, 0); g.add(st); }

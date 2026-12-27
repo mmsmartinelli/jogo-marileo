@@ -69,10 +69,6 @@ export function formatTime(t) {
   return `${m}:${String(s).padStart(2, '0')}.${String(c).padStart(2, '0')}`;
 }
 
-export function ordinal(n) {
-  return `${n}º`;
-}
-
 export function shuffle(arr, r = Math.random) {
   for (let i = arr.length - 1; i > 0; i--) {
     const j = Math.floor(r() * (i + 1));

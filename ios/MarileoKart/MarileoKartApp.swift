@@ -48,7 +48,9 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
         config.websiteDataStore = .default()
         config.preferences.javaScriptCanOpenWindowsAutomatically = false
         // o jogo usa window.IOSApp.share(texto) para convidar amigos para a sala
-        let bridge = "window.IOSApp = { share: function (t) { window.webkit.messageHandlers.share.postMessage(String(t)); } };"
+        // lang = idioma do aparelho (js/textos.js escolhe português ou inglês); só letras, números e "-"
+        let lang = (Locale.preferredLanguages.first ?? "").filter { $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "-") }
+        let bridge = "window.IOSApp = { lang: '\(lang)', share: function (t) { window.webkit.messageHandlers.share.postMessage(String(t)); } };"
         config.userContentController.addUserScript(WKUserScript(source: bridge, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         config.userContentController.add(WeakHandler(self), name: "share")
         // anúncios (js/ads.js, provedor "native") e links de patrocinador (depois do portão dos pais)

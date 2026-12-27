@@ -4,17 +4,18 @@
 // • Copa Fantasia: as 5 pistas de fantasia do começo do jogo (bônus).
 import { generateTrack, isGenId, seedOf, cityTrack } from './trackgen.js';
 import { kitTheme } from './cities/kits.js';
+import { t } from './textos.js';
 
 // Features: t = posição ao longo da pista (0..1), lat = deslocamento lateral (-1 = borda esquerda... 1 = direita).
 
 // Osasco: a pista feita à mão, com a Ponte Metálica de verdade (avenida com trânsito embaixo).
 const OSASCO = {
   id: 'osasco',
-  name: 'Super Osasco',
+  name: t('track.osasco'),
   emoji: '🇧🇷',
   city: 'osasco',
-  cityName: 'Osasco',
-  country: 'Brasil',
+  cityName: t('city.osasco'),
+  country: t('country.osasco'),
   timeOfDay: 'tarde',
   difficulty: 3,
   level: 4,
@@ -34,8 +35,8 @@ const OSASCO = {
   landmarks: [
     { id: 'dogao', t: 0.03, side: 1, off: 5 },
     { id: 'pracaPombos', t: 0.8, side: -1, off: 6 },
-    { id: 'shopping', t: 0.205, side: -1, off: 10, opts: { name: 'SHOPPING DA GATINHA', wall: 0xf2e6ee, accent: 0xff5fb0, signBg: '#ff5fb0', signFg: '#ffffff' } },
-    { id: 'shopping', t: 0.4, side: 1, off: 8, opts: { name: 'MEGA SHOPPING ESTRELA', wall: 0xefe6dc, accent: 0xff9f1a, signBg: '#2a2a6a', signFg: '#ffd23f' } },
+    { id: 'shopping', t: 0.205, side: -1, off: 10, opts: { name: t('sign.mallMari'), wall: 0xf2e6ee, accent: 0xff5fb0, signBg: '#ff5fb0', signFg: '#ffffff' } },
+    { id: 'shopping', t: 0.4, side: 1, off: 8, opts: { name: t('sign.mallStar'), wall: 0xefe6dc, accent: 0xff9f1a, signBg: '#2a2a6a', signFg: '#ffd23f' } },
     { id: 'condominio', t: 0.3, side: 1, off: 6 },
     { id: 'bancoLeao', t: 0.67, side: 1, off: 6 },
   ],
@@ -54,9 +55,9 @@ const OSASCO = {
     { type: 'puddle', t: 0.31, lat: 0.45, kind: 'poop' }, { type: 'puddle', t: 0.77, lat: -0.45, kind: 'poop' },
   ],
   challenges: [
-    { type: 'place', value: 2, text: 'Termine em 1º ou 2º' },
-    { type: 'pigeons', value: 3, text: 'Espante 3 bandos de pombos' },
-    { type: 'coins', value: 10, text: 'Termine com 10 moedas' },
+    { type: 'place', value: 2, text: t('ch.top2') },
+    { type: 'pigeons', value: 3, text: t('ch.pigeons', { n: 3 }) },
+    { type: 'coins', value: 10, text: t('ch.coinsEnd', { n: 10 }) },
   ],
 };
 
@@ -84,7 +85,7 @@ const WORLD = WORLD_SPECS.map(w => {
 const FANTASY = [
   {
     id: 'vale',
-    name: 'Vale Verdejante',
+    name: t('track.vale'),
     emoji: '🌳',
     difficulty: 1,
     halfWidth: 13,
@@ -116,14 +117,14 @@ const FANTASY = [
       { type: 'puddle', t: 0.36, lat: 0.45, kind: 'mud' },
     ],
     challenges: [
-      { type: 'place', value: 3, text: 'Termine entre os 3 primeiros' },
-      { type: 'coins', value: 8, text: 'Colete 8 moedas' },
-      { type: 'boosts', value: 3, text: 'Faça 3 mini-turbos derrapando' },
+      { type: 'place', value: 3, text: t('ch.top3') },
+      { type: 'coins', value: 8, text: t('ch.coins', { n: 8 }) },
+      { type: 'boosts', value: 3, text: t('ch.boosts', { n: 3 }) },
     ],
   },
   {
     id: 'deserto',
-    name: 'Deserto Dourado',
+    name: t('track.deserto'),
     emoji: '🏜️',
     difficulty: 2,
     halfWidth: 13,
@@ -158,14 +159,14 @@ const FANTASY = [
       { type: 'puddle', t: 0.52, lat: -0.5, kind: 'quicksand' },
     ],
     challenges: [
-      { type: 'place', value: 2, text: 'Termine em 1º ou 2º' },
-      { type: 'hits', value: 2, text: 'Acerte 2 adversários com itens' },
-      { type: 'nohit', value: 0, text: 'Não bata em nenhuma rocha rolante' },
+      { type: 'place', value: 2, text: t('ch.top2') },
+      { type: 'hits', value: 2, text: t('ch.hits', { n: 2 }) },
+      { type: 'nohit', value: 0, text: t('ch.boulder') },
     ],
   },
   {
     id: 'neve',
-    name: 'Pico Nevado',
+    name: t('track.neve'),
     emoji: '❄️',
     difficulty: 2,
     halfWidth: 12.5,
@@ -200,14 +201,14 @@ const FANTASY = [
       { type: 'puddle', t: 0.84, lat: 0.4, kind: 'ice' },
     ],
     challenges: [
-      { type: 'place', value: 3, text: 'Termine entre os 3 primeiros' },
-      { type: 'tricks', value: 2, text: 'Faça 2 manobras nas rampas' },
-      { type: 'coins', value: 10, text: 'Termine com 10 moedas' },
+      { type: 'place', value: 3, text: t('ch.top3') },
+      { type: 'tricks', value: 2, text: t('ch.tricks', { n: 2 }) },
+      { type: 'coins', value: 10, text: t('ch.coinsEnd', { n: 10 }) },
     ],
   },
   {
     id: 'doce',
-    name: 'Reino Doce',
+    name: t('track.doce'),
     emoji: '🍭',
     difficulty: 3,
     halfWidth: 12.5,
@@ -242,14 +243,14 @@ const FANTASY = [
       { type: 'puddle', t: 0.42, lat: 0, kind: 'syrup' },
     ],
     challenges: [
-      { type: 'place', value: 1, text: 'Vença a corrida!' },
-      { type: 'coins', value: 8, text: 'Colete 8 moedas' },
-      { type: 'nosquash', value: 0, text: 'Não seja esmagado pelos pilões' },
+      { type: 'place', value: 1, text: t('ch.win') },
+      { type: 'coins', value: 8, text: t('ch.coins', { n: 8 }) },
+      { type: 'nosquash', value: 0, text: t('ch.crushers') },
     ],
   },
   {
     id: 'vulcao',
-    name: 'Vulcão Flamejante',
+    name: t('track.vulcao'),
     emoji: '🌋',
     difficulty: 3,
     halfWidth: 11.5,
@@ -284,9 +285,9 @@ const FANTASY = [
       { type: 'barrel', t: 0.67, speed: 1.2, kind: 'boulder' },
     ],
     challenges: [
-      { type: 'place', value: 1, text: 'Vença no vulcão!' },
-      { type: 'nofall', value: 0, text: 'Não caia na lava' },
-      { type: 'hits', value: 3, text: 'Acerte 3 adversários com itens' },
+      { type: 'place', value: 1, text: t('ch.winVolcano') },
+      { type: 'nofall', value: 0, text: t('ch.lava') },
+      { type: 'hits', value: 3, text: t('ch.hits', { n: 3 }) },
     ],
   },
 ];
@@ -297,10 +298,10 @@ export const FANTASY_IDS = FANTASY.map(d => d.id);
 
 // Grande Prêmio: Volta ao Mundo em copas de 4 cidades + a Copa Fantasia (bônus).
 export const CUPS = [
-  { id: 'atlantico', name: 'Copa Atlântico', emoji: '🌊', tracks: ['osasco', 'rio', 'novayork', 'londres'] },
-  { id: 'europa', name: 'Copa Europa & Oriente', emoji: '🏛️', tracks: ['paris', 'roma', 'cairo', 'dubai'] },
-  { id: 'asia', name: 'Copa Ásia & Oceania', emoji: '🐉', tracks: ['agra', 'pequim', 'toquio', 'sydney'] },
-  { id: 'fantasia', name: 'Copa Fantasia', emoji: '🦄', tracks: [...FANTASY_IDS], bonus: true },
+  { id: 'atlantico', name: t('cup.atlantico'), emoji: '🌊', tracks: ['osasco', 'rio', 'novayork', 'londres'] },
+  { id: 'europa', name: t('cup.europa'), emoji: '🏛️', tracks: ['paris', 'roma', 'cairo', 'dubai'] },
+  { id: 'asia', name: t('cup.asia'), emoji: '🐉', tracks: ['agra', 'pequim', 'toquio', 'sydney'] },
+  { id: 'fantasia', name: t('cup.fantasia'), emoji: '🦄', tracks: [...FANTASY_IDS], bonus: true },
 ];
 export const getCup = id => CUPS.find(c => c.id === id) || CUPS[0];
 

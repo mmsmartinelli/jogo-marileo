@@ -2,17 +2,18 @@
 import * as THREE from 'three';
 import * as TX from './textures.js';
 import { COLORS } from './effects.js';
+import { t as tx } from './textos.js';
 
 export const ITEMS = {
-  turbo: { icon: '⚡', name: 'Turbo' },
-  turbo3: { icon: '⚡', name: 'Turbo Triplo' },
-  escudo: { icon: '🛡️', name: 'Escudo' },
-  estrela: { icon: '⭐', name: 'Estrela' },
-  banana: { icon: '🍌', name: 'Banana' },
-  oleo: { icon: '🛢️', name: 'Óleo' },
-  caixa: { icon: '🎁', name: 'Caixa Falsa' },
-  foguete: { icon: '🚀', name: 'Foguete' },
-  tinta: { icon: '🦑', name: 'Tinta de Lula' },
+  turbo: { icon: '⚡', name: tx('item.turbo') },
+  turbo3: { icon: '⚡', name: tx('item.turbo3') },
+  escudo: { icon: '🛡️', name: tx('item.escudo') },
+  estrela: { icon: '⭐', name: tx('item.estrela') },
+  banana: { icon: '🍌', name: tx('item.banana') },
+  oleo: { icon: '🛢️', name: tx('item.oleo') },
+  caixa: { icon: '🎁', name: tx('item.caixa') },
+  foguete: { icon: '🚀', name: tx('item.foguete') },
+  tinta: { icon: '🦑', name: tx('item.tinta') },
 };
 export const ITEM_KEYS = Object.keys(ITEMS);
 

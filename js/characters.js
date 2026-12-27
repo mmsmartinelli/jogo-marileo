@@ -3,16 +3,17 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { blobShadowTexture } from './textures.js';
+import { t } from './textos.js';
 
 export const CHARACTERS = [
-  { id: 'leo', name: 'Leo', species: 'Leão', color: '#ff3b3b', accent: '#ffd23f', shirt: '#ffffff', stats: { speed: 3, accel: 3, handling: 3, weight: 3 } },
-  { id: 'mari', name: 'Mari', species: 'Gatinha', color: '#ff5fb0', accent: '#ffffff', shirt: '#b04dff', stats: { speed: 3, accel: 4, handling: 4, weight: 2 } },
-  { id: 'pipo', name: 'Pipo', species: 'Panda', color: '#20b86a', accent: '#f2f2f2', shirt: '#ff7a1a', stats: { speed: 4, accel: 2, handling: 3, weight: 5 } },
-  { id: 'tuti', name: 'Tuti', species: 'Sapo', color: '#ffc21a', accent: '#6bd12a', shirt: '#2f7bff', stats: { speed: 2, accel: 5, handling: 5, weight: 1 } },
-  { id: 'fifi', name: 'Fifi', species: 'Raposa', color: '#ff7b1c', accent: '#2a2a3a', shirt: '#2fd0c0', stats: { speed: 4, accel: 3, handling: 3, weight: 3 } },
-  { id: 'bento', name: 'Bento', species: 'Coelho', color: '#3f9dff', accent: '#ffffff', shirt: '#ff4d6d', stats: { speed: 3, accel: 5, handling: 4, weight: 1 } },
-  { id: 'pingo', name: 'Pingo', species: 'Pinguim', color: '#20d5ec', accent: '#1e293b', shirt: '#ffd23f', stats: { speed: 4, accel: 3, handling: 4, weight: 2 } },
-  { id: 'rex', name: 'Rex', species: 'Dino', color: '#8b5cf6', accent: '#b6f03a', shirt: '#ff3b3b', stats: { speed: 5, accel: 2, handling: 2, weight: 5 } },
+  { id: 'leo', name: 'Leo', species: t('sp.leo'), color: '#ff3b3b', accent: '#ffd23f', shirt: '#ffffff', stats: { speed: 3, accel: 3, handling: 3, weight: 3 } },
+  { id: 'mari', name: 'Mari', species: t('sp.mari'), color: '#ff5fb0', accent: '#ffffff', shirt: '#b04dff', stats: { speed: 3, accel: 4, handling: 4, weight: 2 } },
+  { id: 'pipo', name: 'Pipo', species: t('sp.pipo'), color: '#20b86a', accent: '#f2f2f2', shirt: '#ff7a1a', stats: { speed: 4, accel: 2, handling: 3, weight: 5 } },
+  { id: 'tuti', name: 'Tuti', species: t('sp.tuti'), color: '#ffc21a', accent: '#6bd12a', shirt: '#2f7bff', stats: { speed: 2, accel: 5, handling: 5, weight: 1 } },
+  { id: 'fifi', name: 'Fifi', species: t('sp.fifi'), color: '#ff7b1c', accent: '#2a2a3a', shirt: '#2fd0c0', stats: { speed: 4, accel: 3, handling: 3, weight: 3 } },
+  { id: 'bento', name: 'Bento', species: t('sp.bento'), color: '#3f9dff', accent: '#ffffff', shirt: '#ff4d6d', stats: { speed: 3, accel: 5, handling: 4, weight: 1 } },
+  { id: 'pingo', name: 'Pingo', species: t('sp.pingo'), color: '#20d5ec', accent: '#1e293b', shirt: '#ffd23f', stats: { speed: 4, accel: 3, handling: 4, weight: 2 } },
+  { id: 'rex', name: 'Rex', species: t('sp.rex'), color: '#8b5cf6', accent: '#b6f03a', shirt: '#ff3b3b', stats: { speed: 5, accel: 2, handling: 2, weight: 5 } },
 ];
 
 const geoCache = new Map();

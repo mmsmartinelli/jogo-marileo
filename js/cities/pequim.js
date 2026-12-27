@@ -6,6 +6,7 @@
 import * as THREE from 'three';
 import { box, cyl, cone, sphere, geo, frustumGeo, UP, SKINS, SHIRTS } from './common.js';
 import { F, put, strip, findZone, reserveZone, lowPerson } from './roma.js';
+import { t as frase } from '../textos.js';
 
 const GRAY = 0x8c8e92; // tijolo cinza dos becos
 const GRAY_ROOF = 0x4a4f58;
@@ -265,7 +266,7 @@ function steamCart(ctx, k) {
   return g;
 }
 // Barraca do mercado noturno: balcão, toldo, placa e lanternas.
-const STALLS = ['BOLINHOS LIN', 'CHÁ DA LUA', 'ESPETINHO DRAGÃO', 'PATO DOURADO', 'MACARRÃO MEI', 'DOCES DA SORTE'];
+const STALLS = frase('signs.beijing');
 function stall(ctx, k) {
   const g = new THREE.Group();
   const aw = [0xc42a2a, 0xe8b830, 0xff7a1a, 0x2a7a4a][k % 4];
@@ -304,7 +305,7 @@ const ZONES = {
     for (const s of [-1, 1]) gate.add(cyl(0.4, 0.45, 6, ctx.P(RED), s * 3.4, 3, 0, 8));
     gate.add(box(8.4, 0.9, 0.7, ctx.P(BLUE_B), 0, 5.6, 0));
     roof(ctx, gate, 10, 2.6, 1.2, 6, GRAY_ROOF);
-    const sg = ctx.sign('BECO DAS LANTERNAS', 5.4, 0.9, { bg: '#1f3a6a', fg: '#ffd23f', frame: 0xe8b830 });
+    const sg = ctx.sign(frase('sign.lanternAlley'), 5.4, 0.9, { bg: '#1f3a6a', fg: '#ffd23f', frame: 0xe8b830 });
     sg.position.set(0, 5.6, 0.45); gate.add(sg);
     put(ctx, gate, F(ctx, z, 12, 12), Math.PI / 2);
     const lines = new THREE.Group();
@@ -380,7 +381,7 @@ const ZONES = {
     top.position.y = 10.6; tw.add(top);
     roof(ctx, tw, 22, 11, 3.4, 22.6, GRAY_ROOF);
     tw.add(box(17, 2.4, 7, ctx.P(RED), 0, 22.3, 0));
-    const sg = ctx.sign('TORRE DO TAMBOR', 6, 1.2, { bg: '#1f3a6a', fg: '#ffd23f', frame: 0xe8b830 });
+    const sg = ctx.sign(frase('sign.drumTower'), 6, 1.2, { bg: '#1f3a6a', fg: '#ffd23f', frame: 0xe8b830 });
     sg.position.set(0, 9, 8.3); tw.add(sg);
     put(ctx, tw, F(ctx, z, 0, 44));
     for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) put(ctx, taichi(ctx, 0, 0, r * 5 + c), F(ctx, z, -10 + c * 4.5, 16 + r * 4), Math.PI);

@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { ROMA_PROPS } from './roma.js';
 import { PEQUIM_PROPS } from './pequim.js';
 import { box, cyl, cone, sphere, geo, bar, frustumGeo, person, SKINS, SHIRTS } from './common.js';
+import { t as frase } from '../textos.js';
 
 function put(ctx, obj, s) {
   obj.position.set(s.x, ctx.track.groundHeight(s.x, s.z), s.z);
@@ -11,7 +12,7 @@ function put(ctx, obj, s) {
   ctx.bag.add(obj);
 }
 
-const NEON_NAMES = ['LÁMEN DA MARI', 'KARAOKÊ DO LEO', 'SUSHI DO PINGO', 'JOGOS TURBO', 'MANGÁ DO PIPO', 'CAFÉ DA FIFI', 'DOCES DO BENTO', 'TEMPURÁ DO REX', 'PIPOCA NEKO', 'ARCADE TUTI'];
+const NEON_NAMES = frase('signs.tokyo');
 const NEON_COLS = [['#ff2a8a', '#ffffff'], ['#2ad8ff', '#10102a'], ['#ffd23f', '#d6202a'], ['#7cff4a', '#10102a'], ['#b06bff', '#ffffff'], ['#ff7a1a', '#ffffff']];
 
 export const PROPS = {

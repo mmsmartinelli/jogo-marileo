@@ -3,6 +3,7 @@
 // Tudo é à prova de falhas: SDK bloqueado, sem internet ou erro => resolve sem anúncio, nunca trava o jogo.
 // Guia: docs/ANUNCIOS.md
 import { ADS_CONFIG } from './ads-config.js';
+import { t as tx } from './textos.js';
 
 const STORE_KEY = 'marileo_ads';
 const NOADS_KEY = 'marileo_noads';
@@ -94,9 +95,9 @@ const house = {
       root.className = 'mk-ad';
       root.setAttribute('role', 'dialog');
       root.setAttribute('aria-modal', 'true');
-      root.setAttribute('aria-label', 'Anúncio');
+      root.setAttribute('aria-label', tx('ad.aria'));
       const card = div('mk-ad__card');
-      card.appendChild(span('mk-ad__tag', cfg.sponsorLabel + (rewarded ? ' • Assista e ganhe' : '')));
+      card.appendChild(span('mk-ad__tag', (cfg.sponsorLabel || tx('ad.sponsored')) + (rewarded ? tx('ad.watch') : '')));
 
       let hasImg = false;
       const body = div('mk-ad__body');
@@ -119,7 +120,7 @@ const house = {
       if (camp.text) txt.appendChild(el('p', 'mk-ad__desc', camp.text));
       let linkBtn = null;
       if (link) {
-        linkBtn = el('button', 'mk-ad__link', '🔗 ' + (camp.linkLabel || 'Saiba mais'));
+        linkBtn = el('button', 'mk-ad__link', '🔗 ' + (camp.linkLabel || tx('ad.more')));
         linkBtn.type = 'button';
         linkBtn.addEventListener('click', () => openGate());
         txt.appendChild(linkBtn);
@@ -130,7 +131,7 @@ const house = {
       const bar = div('mk-ad__bar');
       let cancelBtn = null;
       if (rewarded) {
-        cancelBtn = el('button', 'mk-ad__cancel', 'Cancelar');
+        cancelBtn = el('button', 'mk-ad__cancel', tx('ad.cancel'));
         cancelBtn.type = 'button';
         bar.appendChild(cancelBtn);
       }
@@ -144,14 +145,14 @@ const house = {
       const gate = div('mk-ad__gate'); gate.hidden = true;
       const gp = div('mk-ad__gatebox');
       gp.appendChild(el('div', 'mk-ad__gateicon', '🔒'));
-      gp.appendChild(el('h3', '', 'Área para adultos'));
-      gp.appendChild(el('p', '', 'Abrir site do patrocinador?'));
+      gp.appendChild(el('h3', '', tx('ad.adults')));
+      gp.appendChild(el('p', '', tx('ad.openSite')));
       const host = el('p', 'mk-ad__host', link ? link.hostname : '');
       gp.appendChild(host);
-      const hold = el('button', 'mk-ad__hold', 'Segure por ' + Math.round(cfg.gateHoldMs / 1000) + ' segundos');
+      const hold = el('button', 'mk-ad__hold', tx('ad.hold', { n: Math.round(cfg.gateHoldMs / 1000) }));
       hold.type = 'button';
       gp.appendChild(hold);
-      const gcancel = el('button', 'mk-ad__gatecancel', 'Cancelar');
+      const gcancel = el('button', 'mk-ad__gatecancel', tx('ad.cancel'));
       gcancel.type = 'button';
       gp.appendChild(gcancel);
       gate.appendChild(gp);
@@ -161,8 +162,8 @@ const house = {
       let remaining = Math.max(0, cfg.countdown | 0);
       let closed = false, gateOpen = false, holding = false, holdStart = 0, raf = 0, gpRaf = 0, padWas = false;
       const label = () => {
-        if (remaining > 0) { go.textContent = `${rewarded ? 'Receber recompensa' : 'Continuar'} em ${remaining}`; go.disabled = true; }
-        else { go.textContent = rewarded ? 'Receber recompensa ▶' : 'Continuar ▶'; go.disabled = false; go.classList.add('ready'); }
+        if (remaining > 0) { go.textContent = tx(rewarded ? 'ad.rewardIn' : 'ad.continueIn', { n: remaining }); go.disabled = true; }
+        else { go.textContent = tx(rewarded ? 'ad.reward' : 'ad.continue'); go.disabled = false; go.classList.add('ready'); }
       };
       label();
       const interval = setInterval(() => {

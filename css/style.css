@@ -220,7 +220,7 @@ body.touchmode .long-hint { display: none; }
   flex: 0 0 auto; align-self: center; width: 100%; height: 40px; min-width: 0; padding: 0 0 0 30px; border-radius: 12px; font-size: 18px;
   background: linear-gradient(135deg, var(--a) 50%, var(--b) 51%); box-shadow: 0 4px 0 rgba(0, 0, 0, .35); position: relative;
 }
-.card button.paintbtn::after { content: 'Pintura'; font-size: 14px; margin-left: 6px; }
+.card button.paintbtn::after { content: attr(data-label); font-size: 14px; margin-left: 6px; }
 .chal .star.paintdot { display: inline-block; flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; filter: none; background: linear-gradient(135deg, var(--a) 55%, var(--b) 56%); box-shadow: 0 0 0 2px #fff; }
 /* Tela online: as mesmas bolinhas de pintura embaixo do piloto */
 #onPaints .paints { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin: 4px 0; }
@@ -622,6 +622,14 @@ body.touchmode #title .hint { display: none; }
   #title .menu #apkBtn { order: 2; }
   #title .hint { display: none; }
 }
+
+/* Troca de idioma: canto de cima da tela inicial */
+.langpick { position: absolute; top: max(8px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); display: flex; gap: 6px; }
+.langpick button {
+  min-width: 44px; min-height: 40px; padding: 2px 8px; font-size: 16px; border-radius: 12px;
+  background: linear-gradient(180deg, #5b5f93, #3d4170); box-shadow: 0 4px 0 #262950;
+}
+.langpick button.on { background: linear-gradient(180deg, #ffd23f, #ff9f1a); color: #402000; text-shadow: none; box-shadow: 0 4px 0 #b36200; }
 
 /* ---------- Quadro de pinturas do kart ---------- */
 .on-safety.paint-pick .panel { width: min(860px, 100%); }

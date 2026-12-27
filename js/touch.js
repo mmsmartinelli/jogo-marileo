@@ -1,4 +1,5 @@
 // Controles de toque para celular/tablet: volante virtual à esquerda e botões à direita.
+import { t } from './textos.js';
 
 export const touchState = { steer: 0, throttle: 0, brake: 0, drift: false, item: false, pause: false, connected: true };
 
@@ -21,12 +22,12 @@ export function mountTouch(rect, pauseFn) {
   root.id = 'touch';
   Object.assign(root.style, { left: rect.x * 100 + '%', top: rect.y * 100 + '%', width: rect.w * 100 + '%', height: rect.h * 100 + '%' });
   root.innerHTML = `
-    <div class="t-steer"><div class="t-ring"><div class="t-knob"></div></div><span>Arraste para virar</span></div>
-    <button class="t-btn t-gas" data-k="throttle">▲<small>Acelerar</small></button>
-    <button class="t-btn t-brake" data-k="brake">▼<small>Frear</small></button>
-    <button class="t-btn t-item" data-k="item">🎁<small>Item</small></button>
-    <button class="t-btn t-drift" data-k="drift">↯<small>Derrapar</small></button>
-    <button class="t-pause" aria-label="Pausar">❚❚</button>`;
+    <div class="t-steer"><div class="t-ring"><div class="t-knob"></div></div><span>${t('touch.steer')}</span></div>
+    <button class="t-btn t-gas" data-k="throttle">▲<small>${t('touch.gas')}</small></button>
+    <button class="t-btn t-brake" data-k="brake">▼<small>${t('touch.brake')}</small></button>
+    <button class="t-btn t-item" data-k="item">🎁<small>${t('touch.item')}</small></button>
+    <button class="t-btn t-drift" data-k="drift">↯<small>${t('touch.drift')}</small></button>
+    <button class="t-pause" aria-label="${t('h.kPause')}">❚❚</button>`;
   document.body.appendChild(root);
   reset();
 

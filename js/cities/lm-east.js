@@ -2,6 +2,7 @@
 // Os marcos principais de Cairo, Dubai, Agra, Pequim e Sydney (e o Coliseu de Roma) ficam em lm-polish.js.
 import * as THREE from 'three';
 import { box, cyl, cone, sphere, geo, bar, beam, lathe, onionGeo, archWallGeo, frustumGeo, latticeTower, crenellate, person, SKINS, SHIRTS } from './common.js';
+import { t as frase } from '../textos.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
@@ -90,7 +91,7 @@ export const LANDMARKS_B = {
       const band = ctx.signPlane('', 2 * px + 4, 3.2, { bg: '#1f6a8a', draw: (c, w, h) => { for (let x = 0; x < w; x += 48) { c.fillStyle = ['#2a9a5a', '#e8b830', '#c8202a', '#2a6ad8'][(x / 48) % 4]; c.beginPath(); c.arc(x + 24, h / 2, h * 0.36, 0, 7); c.fill(); } } });
       for (const fz of [-1, 1]) { const b = band.clone(); b.position.set(0, 19.8, fz * 1.25); b.rotation.y = fz > 0 ? 0 : Math.PI; g.add(b); }
       g.add(box(2 * px + 4, 3.4, 2.2, ctx.P(0x1f6a8a), 0, 19.8, 0));
-      const plaque = ctx.sign('PEQUIM', 7, 2.6, { bg: '#1f3a8a', fg: '#ffd23f', frame: 0xe8b830 });
+      const plaque = ctx.sign(frase('sign.beijing'), 7, 2.6, { bg: '#1f3a8a', fg: '#ffd23f', frame: 0xe8b830 });
       plaque.position.set(0, 19.8, 1.6); g.add(plaque);
       const pb = plaque.clone(); pb.rotation.y = Math.PI; pb.position.z = -1.6; g.add(pb);
       eastRoof(ctx, g, 2 * px + 12, 7, 3.2, 21.4, green);
@@ -159,7 +160,7 @@ export const LANDMARKS_B = {
         const t2 = box(8, 2, 2.6, red, s * (px + 7), 25, 0); t2.rotation.z = s * 0.22; g.add(t2);
       }
       g.add(box(2.2, 4.6, 1.2, red, 0, 21.2, 0));
-      const pl = ctx.sign('TÓQUIO', 3.6, 1.6, { bg: '#1a1a1a', fg: '#ffd23f', frame: false, depth: 0.2 });
+      const pl = ctx.sign(frase('sign.tokyo'), 3.6, 1.6, { bg: '#1a1a1a', fg: '#ffd23f', frame: false, depth: 0.2 });
       pl.position.set(0, 21.2, 0.7); g.add(pl);
       const pb = pl.clone(); pb.rotation.y = Math.PI; pb.position.z = -0.7; g.add(pb);
     },

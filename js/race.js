@@ -14,6 +14,7 @@ import { CHARACTERS } from './characters.js';
 import { getTrack } from './tracks.js';
 import { audio } from './audio.js';
 import { clamp, damp, dampAngle, lerp } from './utils.js';
+import { t as tx, ordinal } from './textos.js';
 
 const DIFF_SPEED = [0.84, 0.94, 1.0];
 const DIFF_SKILL = [0.3, 0.55, 0.85];
@@ -131,7 +132,7 @@ export class Race {
     if (tk) mountTouch(this.rects[this.humans.indexOf(tk)], () => app.pause());
 
     this.netSync = this.online ? new NetSync(this, this.online) : null;
-    if (this.online && this.hud) this.hud.messageAll('ESPERANDO OS AMIGOS...', 60);
+    if (this.online && this.hud) this.hud.messageAll(tx('race.waiting'), 60);
 
     this.engines = cfg.mode === 'demo' ? [] : this.humans.map(() => audio.createEngine());
     if (cfg.mode !== 'demo') audio.raceMusic(this.def);
@@ -173,9 +174,9 @@ export class Race {
   hudEvent(k, type) {
     if (!this.hud) return;
     if (type === 'hit') this.shake(k, 0.3);
-    if (type === 'ink') this.hud.message(k, 'SPLASH!', 1.2, 'warn');
-    if (type === 'poop') this.hud.message(k, 'ECA! COCÔ DE POMBO!', 1.6, 'warn');
-    if (type === 'trick') this.hud.message(k, 'MANOBRA!', 1.0);
+    if (type === 'ink') this.hud.message(k, tx('race.ink'), 1.2, 'warn');
+    if (type === 'poop') this.hud.message(k, tx('race.poop'), 1.6, 'warn');
+    if (type === 'trick') this.hud.message(k, tx('race.trick'), 1.0);
   }
 
   onLap(k, dir) {
@@ -197,8 +198,8 @@ export class Race {
         k.controller = null;
         this.drivers.set(k, new AIDriver(k, this, 0.6));
         const place = this._placeOf(k);
-        if (this.cfg.mode === 'tt') this.hud.message(k, 'CHEGADA!', 99);
-        else this.hud.message(k, place === 1 ? '1º LUGAR!' : `CHEGADA! ${place}º`, 99);
+        if (this.cfg.mode === 'tt') this.hud.message(k, tx('race.finish'), 99);
+        else this.hud.message(k, place === 1 ? tx('race.first') : tx('race.finishPlace', { place: ordinal(place).toUpperCase() }), 99);
         audio.play(place <= 3 || this.cfg.mode === 'tt' ? 'finish' : 'lose');
         // trilha: vinheta de vitória/chegada quando o último jogador humano cruza a linha
         if (this.humans.every(h => h.finished)) audio.finishMusic(this.humans.some(h => this._placeOf(h) <= 3) || this.cfg.mode === 'tt');
@@ -207,11 +208,11 @@ export class Race {
       }
     } else if (k.human && k.lap === k.maxLap && k.lap > 1) {
       if (k.lap === laps) {
-        this.hud.message(k, 'VOLTA FINAL!', 2);
+        this.hud.message(k, tx('race.finalLap'), 2);
         audio.play('finallap');
         if (!this.finalLapAnnounced) { this.finalLapAnnounced = true; audio.setMusicRate(1.12); }
       } else {
-        this.hud.message(k, `VOLTA ${k.lap}`, 1.4);
+        this.hud.message(k, tx('race.lapN', { n: k.lap }), 1.4);
         audio.play('lap');
       }
     }
@@ -256,7 +257,7 @@ export class Race {
             this.track.setLamps(step + 1);
             audio.play('count');
           } else {
-            this.app.showCount('JÁ!', true);
+            this.app.showCount(tx('race.go'), true);
             this.track.setLamps(4);
             audio.play('go');
             this.phase = 'racing';
@@ -265,7 +266,7 @@ export class Race {
             for (const k of this.karts) {
               if (k.remote) continue;
               if (k.human) {
-                if (k.rocketCharge > 0.4 && k.rocketCharge < 2.1) { k.giveBoost(1.3, 'boost'); this.hud.message(k, 'LARGADA TURBO!', 1.2); }
+                if (k.rocketCharge > 0.4 && k.rocketCharge < 2.1) { k.giveBoost(1.3, 'boost'); this.hud.message(k, tx('race.turboStart'), 1.2); }
               } else if (Math.random() < 0.4) k.giveBoost(0.8, null);
               k.lapStart = 0;
             }

@@ -1,14 +1,15 @@
 // Entrada: dois jogadores no teclado + até 4 controles (gamepads) + toque na tela.
 import { touchState } from './touch.js';
+import { t } from './textos.js';
 
 export const SOURCES = [
-  { id: 'touch', label: 'Toque na tela' },
-  { id: 'kb1', label: 'Teclado W A S D' },
-  { id: 'kb2', label: 'Teclado Setas' },
-  { id: 'gp0', label: 'Controle 1' },
-  { id: 'gp1', label: 'Controle 2' },
-  { id: 'gp2', label: 'Controle 3' },
-  { id: 'gp3', label: 'Controle 4' },
+  { id: 'touch', label: t('src.touch') },
+  { id: 'kb1', label: t('src.kb1') },
+  { id: 'kb2', label: t('src.kb2') },
+  { id: 'gp0', label: t('src.gp', { n: 1 }) },
+  { id: 'gp1', label: t('src.gp', { n: 2 }) },
+  { id: 'gp2', label: t('src.gp', { n: 3 }) },
+  { id: 'gp3', label: t('src.gp', { n: 4 }) },
 ];
 
 const LAYOUTS = {

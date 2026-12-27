@@ -2,6 +2,7 @@
 import { ITEMS, ITEM_KEYS } from './items.js';
 import { formatTime } from './utils.js';
 import { inkDataURL, poopDataURL } from './textures.js';
+import { t as tx, ordSuffix } from './textos.js';
 
 export const PLAYER_COLORS = ['#ff3b3b', '#2f7bff', '#35d07f', '#ffb020'];
 
@@ -34,7 +35,7 @@ export class HUD {
         <div class="ink"><img src="${inkImg}" style="width:100%;height:100%;object-fit:cover"></div>
         <div class="poop"><img src="${poopImg}" style="width:100%;height:100%;object-fit:cover"></div>
         <div class="item"><span class="icon"></span><span class="count"></span></div>
-        <div class="pname" style="color:${PLAYER_COLORS[k.playerIndex]}">${k.netName || `J${k.playerIndex + 1} • ${k.ch.name}`}</div>
+        <div class="pname" style="color:${PLAYER_COLORS[k.playerIndex]}">${k.netName || `${tx('pn', { n: k.playerIndex + 1 })} • ${k.ch.name}`}</div>
         <div class="time"></div>
         <div class="coins"><span class="coinIco"></span><span class="cv">0</span></div>
         <div class="lap"></div>
@@ -108,11 +109,11 @@ export class HUD {
       this.set(v, 'time', formatTime(time).slice(0, -1), x => v.time.textContent = x);
       this.set(v, 'coins', k.coins, x => v.coins.textContent = x);
       const lapShown = Math.min(laps, Math.max(1, k.lap));
-      this.set(v, 'lap', `Volta ${lapShown}/${laps}`, x => v.lap.textContent = x);
+      this.set(v, 'lap', tx('hud.lap', { n: lapShown, total: laps }), x => v.lap.textContent = x);
       const place = k.place;
       this.set(v, 'place', race.cfg.mode === 'tt' ? 0 : place, x => {
         if (!x) { v.pos.innerHTML = ''; return; }
-        v.pos.innerHTML = `${x}<sup>º</sup>`;
+        v.pos.innerHTML = `${x}<sup>${ordSuffix(x)}</sup>`;
         v.pos.className = 'pos bump' + (x <= 3 ? ' p' + x : '');
       });
       this.set(v, 'ink', k.ink > 0.3, x => v.ink.style.opacity = x ? '0.95' : '0');
@@ -128,7 +129,7 @@ export class HUD {
       if (k.drifting) v.driftBar.style.width = Math.min(100, k.driftCharge / 3.3 * 100) + '%';
 
       // contramão
-      if (k.wrongWay > 1.2 && !k.finished) this.message(k, 'CONTRAMÃO!', 0.3, 'warn');
+      if (k.wrongWay > 1.2 && !k.finished) this.message(k, tx('race.wrongWay'), 0.3, 'warn');
 
       if (v.msgTimer > 0) {
         v.msgTimer -= dt;

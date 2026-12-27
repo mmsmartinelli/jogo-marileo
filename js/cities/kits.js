@@ -4,6 +4,7 @@
 // também roda no Node para os testes. Quem monta o 3D é js/cities/build.js.
 //
 // Nenhum nome de empresa ou marca real: placas e lojas são todas inventadas.
+import { t } from '../textos.js';
 
 // ---------- Cores do céu por hora do dia ----------
 const NIGHT = {
@@ -26,7 +27,7 @@ export const TIME_LABEL = { dia: 'de Dia', tarde: 'ao Pôr do Sol', noite: 'à N
 
 export const KITS = {
   osasco: {
-    name: 'Osasco', flag: '🇧🇷', country: 'Brasil', emoji: '🌭',
+    name: t('city.osasco'), flag: '🇧🇷', country: t('country.osasco'), emoji: '🌭',
     times: { dia: 0.4, tarde: 0.45, noite: 0.15 },
     sky: {
       skyTop: '#3f86e0', skyHorizon: '#cfe6ff', skyBottom: '#7a7a80', sun: '#fff4d6', sunDir: [-0.5, 0.75, -0.45],
@@ -42,12 +43,12 @@ export const KITS = {
     trees: 'broadleaf', lamps: 'modern', props: ['bancas'],
     obstacles: { barrel: ['dogcart'], puddle: ['poop', 'water'], geyser: 'water', pigeons: 2 },
     landmarks: [{ id: 'ponteRosa', hero: true }, { id: 'dogao' }, { id: 'pracaPombos' }, { id: 'estacao' }, { id: 'bancoLeao' }],
-    names: ['Circuito da Ponte', 'Volta do Dogão', 'Avenida dos Pombos', 'Corrida da Estação'],
+    names: t('names.osasco'),
     music: { scales: ['major', 'major', 'minorPent'], root: [57, 62], tempo: [134, 146] },
   },
 
   rio: {
-    name: 'Rio de Janeiro', short: 'Rio', flag: '🇧🇷', country: 'Brasil', emoji: '🏖️',
+    name: t('city.rio'), short: 'Rio', flag: '🇧🇷', country: t('country.rio'), emoji: '🏖️',
     times: { dia: 0.6, tarde: 0.3, noite: 0.1 },
     sky: {
       skyTop: '#1f7ae0', skyHorizon: '#bfe8ff', skyBottom: '#6aa0b8', sun: '#fff2cf', sunDir: [0.45, 0.8, 0.35],
@@ -62,12 +63,12 @@ export const KITS = {
     trees: 'palm', lamps: 'modern', props: ['guardasois', 'quiosques'],
     obstacles: { barrel: ['bonde'], puddle: ['water', 'poop'], geyser: 'water', pigeons: 1 },
     landmarks: [{ id: 'cristo', hero: true }, { id: 'paoDeAcucar' }, { id: 'arcosLapa' }],
-    names: ['Circuito do Cristo', 'Volta de Copacabana', 'Avenida da Praia', 'Ladeira do Bondinho', 'Grande Prêmio da Orla'],
+    names: t('names.rio'),
     music: { scales: ['major', 'major', 'mixolydian'], root: [60, 65], tempo: [140, 152] },
   },
 
   paris: {
-    name: 'Paris', flag: '🇫🇷', country: 'França', emoji: '🥐',
+    name: t('city.paris'), flag: '🇫🇷', country: t('country.paris'), emoji: '🥐',
     times: { dia: 0.45, tarde: 0.4, noite: 0.15 },
     sky: {
       skyTop: '#4a86d6', skyHorizon: '#e6eefc', skyBottom: '#8a8a90', sun: '#fff1d8', sunDir: [-0.4, 0.75, 0.5],
@@ -83,12 +84,12 @@ export const KITS = {
     trees: 'plane', lamps: 'classic', props: ['cafes'],
     obstacles: { barrel: ['crepe'], puddle: ['water', 'poop'], geyser: 'water', pigeons: 2 },
     landmarks: [{ id: 'eiffel', hero: true }, { id: 'arcoTriunfo' }, { id: 'piramideVidro' }, { id: 'basilicaMorro' }],
-    names: ['Circuito da Torre', 'Volta do Arco', 'Avenida dos Cafés', 'Grande Prêmio do Rio Sena', 'Passeio dos Croissants'],
+    names: t('names.paris'),
     music: { scales: ['major', 'mixolydian'], root: [62, 67], tempo: [126, 138] },
   },
 
   londres: {
-    name: 'Londres', flag: '🇬🇧', country: 'Reino Unido', emoji: '💂',
+    name: t('city.londres'), flag: '🇬🇧', country: t('country.londres'), emoji: '💂',
     times: { dia: 0.55, tarde: 0.25, noite: 0.2 },
     sky: {
       skyTop: '#6f8fb8', skyHorizon: '#dfe6ee', skyBottom: '#7a7a80', sun: '#f4f0e6', sunDir: [0.35, 0.7, -0.5],
@@ -103,12 +104,12 @@ export const KITS = {
     trees: 'plane', lamps: 'classic', props: ['cabines'],
     obstacles: { barrel: ['bus'], puddle: ['water', 'poop'], geyser: 'water', pigeons: 1 },
     landmarks: [{ id: 'bigBen', hero: true }, { id: 'rodaGigante' }, { id: 'ponteTorres' }],
-    names: ['Circuito do Relógio', 'Volta da Roda Gigante', 'Grande Prêmio do Tâmisa', 'Avenida dos Ônibus Vermelhos', 'Passeio da Rainha'],
+    names: t('names.londres'),
     music: { scales: ['mixolydian', 'major'], root: [60, 64], tempo: [128, 140] },
   },
 
   novayork: {
-    name: 'Nova York', flag: '🇺🇸', country: 'Estados Unidos', emoji: '🗽',
+    name: t('city.novayork'), flag: '🇺🇸', country: t('country.novayork'), emoji: '🗽',
     times: { dia: 0.4, tarde: 0.3, noite: 0.3 },
     sky: {
       skyTop: '#2f74d0', skyHorizon: '#d2e6fa', skyBottom: '#7a8090', sun: '#fff4dc', sunDir: [0.5, 0.75, 0.3],
@@ -123,12 +124,12 @@ export const KITS = {
     trees: 'broadleaf', lamps: 'modern', props: ['hidrantes'],
     obstacles: { barrel: ['taxi'], puddle: ['water', 'poop'], geyser: 'water', pigeons: 1 },
     landmarks: [{ id: 'arranhaCeu', hero: true }, { id: 'liberdade' }, { id: 'letreiros' }, { id: 'ponteCabos' }],
-    names: ['Circuito da Estátua', 'Volta dos Táxis', 'Avenida dos Letreiros', 'Grande Prêmio da Grande Maçã', 'Corrida dos Arranha-Céus'],
+    names: t('names.novayork'),
     music: { scales: ['blues', 'minorPent', 'major'], root: [57, 62], tempo: [132, 146] },
   },
 
   toquio: {
-    name: 'Tóquio', flag: '🇯🇵', country: 'Japão', emoji: '🌸',
+    name: t('city.toquio'), flag: '🇯🇵', country: t('country.toquio'), emoji: '🌸',
     times: { dia: 0.3, tarde: 0.2, noite: 0.5 },
     sky: {
       skyTop: '#4a8ae0', skyHorizon: '#f0f2ff', skyBottom: '#9a8a9a', sun: '#fff0f0', sunDir: [-0.45, 0.75, 0.4],
@@ -144,12 +145,12 @@ export const KITS = {
     trees: 'sakura', lamps: 'modern', props: ['neon', 'maquinas'],
     obstacles: { barrel: ['ramen'], puddle: ['water'], geyser: 'water', pigeons: 0 },
     landmarks: [{ id: 'torreTrelica', hero: true }, { id: 'pagode' }, { id: 'torii' }],
-    names: ['Circuito da Torre Vermelha', 'Volta das Cerejeiras', 'Avenida dos Neons', 'Grande Prêmio do Pagode', 'Corrida do Portal'],
+    names: t('names.toquio'),
     music: { scales: ['japan', 'majorPent'], root: [60, 66], tempo: [136, 150] },
   },
 
   cairo: {
-    name: 'Cairo', flag: '🇪🇬', country: 'Egito', emoji: '🐪',
+    name: t('city.cairo'), flag: '🇪🇬', country: t('country.cairo'), emoji: '🐪',
     times: { dia: 0.65, tarde: 0.3, noite: 0.05 },
     sky: {
       skyTop: '#3a7bd5', skyHorizon: '#ffe6b8', skyBottom: '#e0b070', sun: '#fff0c8', sunDir: [-0.4, 0.72, 0.5],
@@ -167,12 +168,12 @@ export const KITS = {
     trees: 'palm', lamps: 'lantern', props: ['bancas'],
     obstacles: { barrel: ['camel'], puddle: ['quicksand'], geyser: 'sand', pigeons: 1 },
     landmarks: [{ id: 'piramides', hero: true }, { id: 'esfinge' }, { id: 'mesquita' }, { id: 'obelisco' }],
-    names: ['Circuito das Pirâmides', 'Volta da Esfinge', 'Rally do Faraó', 'Avenida do Rio Nilo', 'Corrida dos Camelos'],
+    names: t('names.cairo'),
     music: { scales: ['arabic', 'arabic', 'minor'], root: [55, 60], tempo: [120, 134] },
   },
 
   roma: {
-    name: 'Roma', flag: '🇮🇹', country: 'Itália', emoji: '🍕',
+    name: t('city.roma'), flag: '🇮🇹', country: t('country.roma'), emoji: '🍕',
     times: { dia: 0.55, tarde: 0.4, noite: 0.05 },
     sky: {
       skyTop: '#3f80d8', skyHorizon: '#fbe8cc', skyBottom: '#b08a6a', sun: '#fff0d0', sunDir: [0.45, 0.72, -0.45],
@@ -188,12 +189,12 @@ export const KITS = {
     trees: 'pine', lamps: 'classic', props: ['cafes', 'romaRua'], preProps: ['romaBairros'],
     obstacles: { barrel: ['vespa'], puddle: ['gelato', 'water'], geyser: 'water', pigeons: 2 },
     landmarks: [{ id: 'coliseu', hero: true }, { id: 'colunaTriunfal' }, { id: 'arcoRomano' }, { id: 'domo' }],
-    names: ['Circuito do Coliseu', 'Volta dos Gladiadores', 'Via das Fontes', 'Grande Prêmio da Pizza', 'Corrida dos Imperadores'],
+    names: t('names.roma'),
     music: { scales: ['major', 'minor'], root: [60, 65], tempo: [130, 144] },
   },
 
   sydney: {
-    name: 'Sydney', flag: '🇦🇺', country: 'Austrália', emoji: '🦘',
+    name: t('city.sydney'), flag: '🇦🇺', country: t('country.sydney'), emoji: '🦘',
     times: { dia: 0.6, tarde: 0.3, noite: 0.1 },
     sky: {
       skyTop: '#1e78e6', skyHorizon: '#c6ecff', skyBottom: '#6aa8c0', sun: '#fff6dc', sunDir: [0.4, 0.8, 0.4],
@@ -208,12 +209,12 @@ export const KITS = {
     trees: 'broadleaf', lamps: 'modern', props: ['bancas'],
     obstacles: { barrel: ['canguru'], puddle: ['water'], geyser: 'water', pigeons: 1 },
     landmarks: [{ id: 'opera', hero: true }, { id: 'ponteArco' }, { id: 'torreAgulha' }],
-    names: ['Circuito da Ópera', 'Volta do Porto', 'Grande Prêmio do Canguru', 'Avenida da Baía', 'Corrida do Arco de Aço'],
+    names: t('names.sydney'),
     music: { scales: ['major', 'majorPent'], root: [60, 66], tempo: [134, 148] },
   },
 
   dubai: {
-    name: 'Dubai', flag: '🇦🇪', country: 'Emirados Árabes', emoji: '🏙️',
+    name: t('city.dubai'), flag: '🇦🇪', country: t('country.dubai'), emoji: '🏙️',
     times: { dia: 0.45, tarde: 0.25, noite: 0.3 },
     sky: {
       skyTop: '#2f7ae0', skyHorizon: '#f2e6cc', skyBottom: '#d0b080', sun: '#fff4d8', sunDir: [-0.45, 0.78, 0.35],
@@ -230,12 +231,12 @@ export const KITS = {
     trees: 'palm', lamps: 'modern', props: ['bancas'],
     obstacles: { barrel: ['supercarro', 'camel'], puddle: ['quicksand', 'water'], geyser: 'sand', pigeons: 0 },
     landmarks: [{ id: 'agulha', hero: true }, { id: 'hotelVela' }, { id: 'moldura' }],
-    names: ['Circuito da Agulha', 'Volta da Vela', 'Grande Prêmio do Deserto', 'Avenida dos Arranha-Céus', 'Corrida da Moldura Dourada'],
+    names: t('names.dubai'),
     music: { scales: ['arabic', 'minor', 'harmonic'], root: [56, 61], tempo: [128, 142] },
   },
 
   agra: {
-    name: 'Agra', flag: '🇮🇳', country: 'Índia', emoji: '🐘',
+    name: t('city.agra'), flag: '🇮🇳', country: t('country.agra'), emoji: '🐘',
     times: { dia: 0.55, tarde: 0.4, noite: 0.05 },
     sky: {
       skyTop: '#4a8ad8', skyHorizon: '#fde8d0', skyBottom: '#c09a7a', sun: '#fff0d4', sunDir: [0.45, 0.7, 0.45],
@@ -252,12 +253,12 @@ export const KITS = {
     trees: 'broadleaf', treeMix: ['broadleaf', 'palm', 'broadleaf', 'cypress'], lotTrees: 90, lamps: 'lantern', props: ['bandeirinhas', 'templos', 'bazar', 'bichos', 'flores'],
     obstacles: { barrel: ['tuktuk', 'vaca'], puddle: ['water', 'quicksand'], geyser: 'water', pigeons: 1 },
     landmarks: [{ id: 'tajMahal', hero: true }, { id: 'forteVermelho' }, { id: 'portaoVermelho' }],
-    names: ['Circuito do Palácio Branco', 'Volta dos Jardins', 'Grande Prêmio do Tuk-Tuk', 'Avenida do Rio Yamuna', 'Corrida do Forte Vermelho'],
+    names: t('names.agra'),
     music: { scales: ['indian', 'arabic'], root: [57, 62], tempo: [124, 138] },
   },
 
   pequim: {
-    name: 'Pequim', flag: '🇨🇳', country: 'China', emoji: '🏮',
+    name: t('city.pequim'), flag: '🇨🇳', country: t('country.pequim'), emoji: '🏮',
     times: { dia: 0.45, tarde: 0.3, noite: 0.25 },
     sky: {
       skyTop: '#5a8ad0', skyHorizon: '#eef0f2', skyBottom: '#9a9088', sun: '#fff2e0', sunDir: [0.4, 0.72, -0.5],
@@ -272,7 +273,7 @@ export const KITS = {
     trees: 'broadleaf', treeMix: ['broadleaf', 'willow', 'broadleaf', 'willow', 'pine'], lotTrees: 50, lamps: 'lantern', props: ['lanternas', 'pequimRua'], preProps: ['pequimBairros'],
     obstacles: { barrel: ['riquixa'], puddle: ['water', 'poop'], geyser: 'water', pigeons: 1 },
     landmarks: [{ id: 'muralha', hero: true }, { id: 'temploCeu' }, { id: 'portalChines' }],
-    names: ['Circuito da Muralha', 'Volta do Templo do Céu', 'Grande Prêmio do Dragão', 'Avenida das Lanternas', 'Corrida do Panda'],
+    names: t('names.pequim'),
     music: { scales: ['majorPent', 'majorPent', 'japan'], root: [60, 66], tempo: [128, 142] },
   },
 };

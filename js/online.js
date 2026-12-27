@@ -5,6 +5,7 @@ import { WORLD_IDS, FANTASY_IDS, getTrack } from './tracks.js';
 import { audio } from './audio.js';
 import { GEN_PREFIX, randomSeed } from './trackgen.js';
 import { PAINTS, paintById, paintUnlocked } from './progress.js';
+import { t as tx } from './textos.js';
 
 export const MAX_PLAYERS = 8;
 const $ = s => document.querySelector(s);
@@ -18,11 +19,11 @@ function save(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } ca
 
 const errorText = e => {
   const t = e && (e.type || e.message);
-  if (t === 'peer-unavailable') return 'Sala não encontrada. Confira o código.';
-  if (t === 'timeout') return 'A sala não respondeu. Confira o código e a internet.';
-  if (t === 'network' || t === 'server-error' || t === 'socket-error' || t === 'sem-internet') return 'Sem conexão. Confira a internet e tente de novo.';
-  if (t === 'browser-incompatible') return 'Este navegador não permite jogar online.';
-  return 'Não deu para conectar. Tente de novo.';
+  if (t === 'peer-unavailable') return tx('on.errRoom');
+  if (t === 'timeout') return tx('on.errTimeout');
+  if (t === 'network' || t === 'server-error' || t === 'socket-error' || t === 'sem-internet') return tx('on.errNet');
+  if (t === 'browser-incompatible') return tx('on.errBrowser');
+  return tx('on.errOther');
 };
 
 export class Online {
@@ -167,7 +168,7 @@ export class Online {
   async create() {
     if (this.busy) return;
     audio.init(); audio.play('confirm');
-    this._setBusy(true, 'Criando a sala...');
+    this._setBusy(true, tx('on.creating'));
     const net = new Net();
     try {
       await net.host();
@@ -188,9 +189,9 @@ export class Online {
     if (this.busy) return;
     audio.init();
     const code = normalizeCode($('#onCode').value);
-    if (code.length !== 4) { this.app.toast('Digite o código de 4 letras da sala.'); $('#onCode').focus(); return; }
+    if (code.length !== 4) { this.app.toast(tx('on.typeCode')); $('#onCode').focus(); return; }
     audio.play('confirm');
-    this._setBusy(true, 'Entrando na sala...');
+    this._setBusy(true, tx('on.joining'));
     const net = new Net();
     try {
       await net.join(code);
@@ -206,7 +207,7 @@ export class Online {
     net.send({ t: 'hello', name: this.myName, char: this.me.char, paint: this.myPaint });
     // espera a lista da sala chegar
     this._joinTimer = setTimeout(() => {
-      if (!this.members.length) { this.app.toast('A sala não respondeu. Tente de novo.'); this.leave(true); }
+      if (!this.members.length) { this.app.toast(tx('on.noAnswer')); this.leave(true); }
     }, 10000);
     this._setBusy(false);
     this.render();
@@ -222,7 +223,7 @@ export class Online {
   _hook() {
     this.net.on('message', (m, from) => this.onMessage(m, from));
     this.net.on('disconnect', id => this.onDisconnect(id));
-    this.net.on('error', e => { if (e && e.type === 'network') this.app.toast('Conexão instável...'); });
+    this.net.on('error', e => { if (e && e.type === 'network') this.app.toast(tx('on.unstable')); });
   }
 
   // ---------- mensagens ----------
@@ -234,9 +235,9 @@ export class Online {
           this.net.kick(from);
           return;
         }
-        this.members.push({ id: from, name: String(m.name || 'Amigo').slice(0, 12), char: (m.char | 0) % CHARACTERS.length, paint: cleanPaint(m.paint), waiting: this.inRace });
+        this.members.push({ id: from, name: String(m.name || (CHARACTERS[(m.char | 0) % CHARACTERS.length] || CHARACTERS[0]).name).slice(0, 12), char: (m.char | 0) % CHARACTERS.length, paint: cleanPaint(m.paint), waiting: this.inRace });
         audio.play('coin');
-        this.app.toast(`${String(m.name || 'Um amigo').slice(0, 12)} entrou na sala!`);
+        this.app.toast(tx('on.joined', { name: String(m.name || tx('on.friend')).slice(0, 12) }));
         this.broadcastLobby();
       } else if (m.t === 'me') {
         const mem = this.members.find(x => x.id === from);
@@ -253,7 +254,7 @@ export class Online {
         if (this.app.screen === 'online') this.render();
         break;
       case 'full':
-        this.app.toast('Essa sala já está cheia (8 jogadores).');
+        this.app.toast(tx('on.full'));
         this.leave(true);
         break;
       case 'start':
@@ -269,10 +270,10 @@ export class Online {
     if (this.isHost) {
       const mem = this.members.find(m => m.id === id);
       this.members = this.members.filter(m => m.id !== id);
-      if (mem) this.app.toast(`${mem.name} saiu da sala.`);
+      if (mem) this.app.toast(tx('on.left', { name: mem.name }));
       this.broadcastLobby();
     } else {
-      this.app.toast('O anfitrião fechou a sala.');
+      this.app.toast(tx('on.closed'));
       this.leave(true);
     }
   }
@@ -295,15 +296,15 @@ export class Online {
     // no app de iPhone o jogo roda de dentro do aparelho: o convite usa o endereço do site
     const site = /^https?:$/.test(location.protocol) ? `${location.origin}${location.pathname}` : 'https://mmsmartinelli.github.io/jogo-marileo/';
     const url = `${site}?sala=${code}`;
-    const text = `Vem correr comigo no Race Cities! 🏁 Código da sala: ${code}`;
+    const text = tx('on.shareText', { code });
     // dentro do app Android: abre a janela de compartilhar do celular (WhatsApp etc.)
     if (window.AndroidApp && window.AndroidApp.share) { window.AndroidApp.share(`${text}\n${url}`); return; }
     if (window.IOSApp && window.IOSApp.share) { window.IOSApp.share(`${text}\n${url}`); return; }
     try {
       if (navigator.share) { await navigator.share({ title: 'Race Cities', text, url }); return; }
     } catch (e) { return; }
-    try { await navigator.clipboard.writeText(`${text}\n${url}`); this.app.toast('Convite copiado! Cole no WhatsApp.'); }
-    catch (e) { this.app.toast(`Código da sala: ${code}`); }
+    try { await navigator.clipboard.writeText(`${text}\n${url}`); this.app.toast(tx('on.copied')); }
+    catch (e) { this.app.toast(tx('on.code', { code })); }
   }
 
   // ---------- corrida ----------
@@ -333,7 +334,7 @@ export class Online {
     this.inRace = true;
     // quem entrou no meio de uma corrida espera a próxima
     if (!cfg.entries.some(e => e.owner === this.net.id)) {
-      this.app.toast('Corrida em andamento: você entra na próxima!');
+      this.app.toast(tx('on.running'));
       this.render();
       return;
     }
@@ -372,7 +373,7 @@ export class Online {
     const inRoom = !!this.net && (this.isHost || this.members.length > 0);
     const host = this.isHost;
     $('#onStart').hidden = inRoom;
-    $('#onTopBack').textContent = inRoom ? '🚪 Sair' : '⬅ Menu';
+    $('#onTopBack').textContent = inRoom ? tx('h.leaveShort') : tx('nav.menu');
     $('#onLobby').hidden = !inRoom;
     $('#onBack').hidden = inRoom;
     $('#onLeave').hidden = !inRoom;
@@ -398,12 +399,12 @@ export class Online {
       const el = document.createElement('div');
       if (!m) {
         el.className = 'on-player empty';
-        el.textContent = i === this.members.length ? 'Esperando amigo...' : '';
+        el.textContent = i === this.members.length ? tx('on.waitFriend') : '';
       } else {
         const me = m.id === this.net.id;
         el.className = 'on-player' + (me ? ' me' : '');
         const c = CHARACTERS[m.char] || CHARACTERS[0];
-        el.innerHTML = `<img src="${this.app._portraitFor(m.char, cleanPaint(m.paint)) || ''}" alt=""><div><div class="n"></div><div class="s">${c.name}${m.host ? ' • 👑 anfitrião' : ''}${me ? ' • você' : ''}${m.waiting ? ' • próxima corrida' : ''}</div></div>`;
+        el.innerHTML = `<img src="${this.app._portraitFor(m.char, cleanPaint(m.paint)) || ''}" alt=""><div><div class="n"></div><div class="s">${c.name}${m.host ? tx('on.host') : ''}${me ? tx('on.you') : ''}${m.waiting ? tx('on.nextRace') : ''}</div></div>`;
         el.querySelector('.n').textContent = m.name;
         // o próprio piloto troca de personagem pelas setas grandes ao lado da foto
       }
@@ -437,13 +438,13 @@ export class Online {
       document.querySelectorAll('#onLaps button').forEach(b => b.classList.toggle('on', +b.dataset.n === this.settings.laps));
       document.querySelectorAll('#onDiff button').forEach(b => b.classList.toggle('on', +b.dataset.n === this.settings.difficulty));
       $('#onWait').textContent = this.members.length < 2
-        ? 'Mande o código para os amigos. Você também pode correr sozinho contra o computador.'
-        : `${this.members.length} jogadores na sala. Quando todos estiverem prontos, aperte CORRER!`;
+        ? tx('on.hostAlone')
+        : tx('on.hostReady', { n: this.members.length });
     } else {
       const t = getTrack(this.settings.trackId);
       $('#onWait').textContent = this.inRace
-        ? '🏁 Tem uma corrida acontecendo. Você entra na próxima!'
-        : `⏳ Esperando o anfitrião começar... Pista: ${t ? `${t.emoji} ${t.name}` : ''} • ${this.settings.laps} voltas`;
+        ? tx('on.guestRace')
+        : tx('on.guestWait', { track: t ? `${t.emoji} ${t.name}` : '', n: this.settings.laps });
     }
   }
 }

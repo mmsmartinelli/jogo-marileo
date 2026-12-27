@@ -9,6 +9,7 @@
 // As cidades da Volta ao Mundo (tracks.js) usam o mesmo gerador com cidade e semente fixas.
 import { rng } from './utils.js';
 import { KITS, KIT_IDS, TIMES, kitTheme } from './cities/kits.js';
+import { t as tx } from './textos.js';
 
 export const GEN_PREFIX = 'gen-';
 export const MAX_LEVEL = 10;
@@ -422,27 +423,27 @@ function makeFeatures(r, kit, level, m) {
 }
 
 const NOHIT = {
-  dogcart: 'Não bata no carrinho de cachorro-quente', bonde: 'Não bata no bondinho', crepe: 'Não bata no carrinho de crepe',
-  bus: 'Não bata em nenhum ônibus', taxi: 'Não bata em nenhum táxi', ramen: 'Não bata no carrinho de lámen',
-  camel: 'Não esbarre em nenhum camelo', vespa: 'Não bata em nenhuma lambreta', canguru: 'Não esbarre em nenhum canguru',
-  supercarro: 'Não bata em nenhum carrão', tuktuk: 'Não bata em nenhum tuk-tuk', riquixa: 'Não bata em nenhum riquixá',
-  vaca: 'Não esbarre em nenhuma vaca',
+  dogcart: tx('ch.dogcart'), bonde: tx('ch.bonde'), crepe: tx('ch.crepe'),
+  bus: tx('ch.bus'), taxi: tx('ch.taxi'), ramen: tx('ch.ramen'),
+  camel: tx('ch.camel'), vespa: tx('ch.vespa'), canguru: tx('ch.canguru'),
+  supercarro: tx('ch.supercarro'), tuktuk: tx('ch.tuktuk'), riquixa: tx('ch.riquixa'),
+  vaca: tx('ch.vaca'),
 };
 
 function makeChallenges(r, level, info) {
   const place = level <= 3 ? 3 : level <= 6 ? 2 : 1;
-  const out = [{ type: 'place', value: place, text: place === 1 ? 'Vença a corrida!' : place === 2 ? 'Termine em 1º ou 2º' : 'Termine entre os 3 primeiros' }];
+  const out = [{ type: 'place', value: place, text: tx(place === 1 ? 'ch.win' : place === 2 ? 'ch.top2' : 'ch.top3') }];
   const pool = [];
   const coins = Math.min(10, 6 + Math.floor(level / 3) + Math.floor(r() * 2));
-  pool.push({ type: 'coins', value: coins, text: `Colete ${coins} moedas` });
+  pool.push({ type: 'coins', value: coins, text: tx('ch.coins', { n: coins }) });
   const boosts = 2 + Math.floor(r() * 2);
-  pool.push({ type: 'boosts', value: boosts, text: `Faça ${boosts} mini-turbos derrapando` });
+  pool.push({ type: 'boosts', value: boosts, text: tx('ch.boosts', { n: boosts }) });
   const hits = 2 + (level >= 6 ? 1 : 0);
-  pool.push({ type: 'hits', value: hits, text: `Acerte ${hits} adversários com itens` });
-  if (info.ramps) pool.push({ type: 'tricks', value: info.ramps, text: info.ramps === 1 ? 'Faça uma manobra na rampa' : `Faça ${info.ramps} manobras nas rampas` });
-  if (info.barrels) pool.push({ type: 'nohit', value: 0, text: info.barrelKinds.length === 1 ? NOHIT[info.barrelKinds[0]] || 'Não bata em nenhum veículo' : 'Não bata em nenhum veículo' });
-  if (info.crushers) pool.push({ type: 'nosquash', value: 0, text: 'Não seja esmagado pelos caixotes' });
-  if (info.flocks) { const v = info.flocks === 1 ? 2 : 3; pool.push({ type: 'pigeons', value: v, text: `Espante ${v} bandos de pombos` }); }
+  pool.push({ type: 'hits', value: hits, text: tx('ch.hits', { n: hits }) });
+  if (info.ramps) pool.push({ type: 'tricks', value: info.ramps, text: tx(info.ramps === 1 ? 'ch.trick1' : 'ch.tricks', { n: info.ramps }) });
+  if (info.barrels) pool.push({ type: 'nohit', value: 0, text: (info.barrelKinds.length === 1 && NOHIT[info.barrelKinds[0]]) || tx('ch.vehicle') });
+  if (info.crushers) pool.push({ type: 'nosquash', value: 0, text: tx('ch.crates') });
+  if (info.flocks) { const v = info.flocks === 1 ? 2 : 3; pool.push({ type: 'pigeons', value: v, text: tx('ch.pigeons', { n: v }) }); }
   const first = pool.splice(Math.floor(r() * pool.length), 1)[0];
   const second = pool.splice(Math.floor(r() * pool.length), 1)[0];
   out.push(first, second);
@@ -483,8 +484,8 @@ export function cityTrack(o) {
   let name = o.name;
   if (!name) {
     const suffix = pick(r, kit.names);
-    if (time === 'noite' && nameR < 0.45) name = `${kit.name} à Noite`;
-    else if (time === 'tarde' && nameR < 0.25) name = `${kit.name} ao Pôr do Sol`;
+    if (time === 'noite' && nameR < 0.45) name = tx('track.night', { city: kit.name });
+    else if (time === 'tarde' && nameR < 0.25) name = tx('track.sunset', { city: kit.name });
     else name = `${kit.short || kit.name} — ${suffix}`;
   }
   const m = kit.music;
@@ -551,5 +552,5 @@ export function infiniteCup(n) {
   }
   // dificuldade do computador (0 = fácil ... 2 = difícil), sobe aos poucos
   const aiDifficulty = Math.min(2, (n - 1) * 0.25);
-  return { name: `Copa Infinita ${n}`, number: n, infinite: true, tracks, aiDifficulty };
+  return { name: tx('cup.infinitaN', { n }), number: n, infinite: true, tracks, aiDifficulty };
 }

@@ -2,10 +2,10 @@
 // Só lógica e dados (sem tela e sem three.js), para dar para testar fora do navegador.
 // Tudo fica guardado no aparelho (localStorage); nada vai para a internet.
 import { GEN_PREFIX, MAX_LEVEL, hashInts, makeSeed } from './trackgen.js';
+import { t } from './textos.js';
 
 // ---------- Medalhas ----------
 export const MEDALS = ['🥇', '🥈', '🥉'];
-export const MEDAL_NAMES = ['ouro', 'prata', 'bronze'];
 // colocação final na copa -> índice da medalha (0 ouro, 1 prata, 2 bronze) ou -1
 export const medalOf = place => (place >= 1 && place <= 3 ? place - 1 : -1);
 export const medalEmoji = place => (medalOf(place) >= 0 ? MEDALS[medalOf(place)] : '');
@@ -92,15 +92,15 @@ export function updateTrackRecord(recs, trackId, { lap, place }) {
 // body/accent = cores do kart; metal/rough = brilho da lataria (metal até ~0.5: a cena não tem
 // reflexo de ambiente, e metal puro ficaria escuro).
 export const PAINTS = [
-  { id: 'classica', name: 'Clássica', body: null, accent: null, need: null },
-  { id: 'noite', name: 'Noite', body: '#1d1d2c', accent: '#39ff88', metal: 0.3, rough: 0.45, need: { stars: 5 }, text: 'Ganhe 5 estrelas' },
-  { id: 'fogo', name: 'Fogo', body: '#ff3d00', accent: '#ffd000', metal: 0.35, rough: 0.3, need: { daily: 1 }, text: 'Complete 1 Desafio do Dia' },
-  { id: 'bronze', name: 'Bronze', body: '#c07a3e', accent: '#5a3418', metal: 0.45, rough: 0.3, need: { medals: 1 }, text: 'Ganhe uma medalha numa copa' },
-  { id: 'gelo', name: 'Gelo', body: '#bfeaff', accent: '#ffffff', metal: 0.2, rough: 0.2, need: { stars: 15 }, text: 'Ganhe 15 estrelas' },
-  { id: 'doce', name: 'Algodão-Doce', body: '#ff7ad9', accent: '#7af0ff', metal: 0.1, rough: 0.35, need: { streak: 3 }, text: 'Faça o Desafio do Dia 3 dias seguidos' },
-  { id: 'prata', name: 'Prata', body: '#dfe3ea', accent: '#2a2f3a', metal: 0.45, rough: 0.18, need: { medals: 3 }, text: 'Ganhe 3 medalhas' },
-  { id: 'galaxia', name: 'Galáxia', body: '#3a1c71', accent: '#ffd23f', metal: 0.3, rough: 0.25, need: { infinite: 5 }, text: 'Libere a Copa Infinita 5' },
-  { id: 'ouro', name: 'Ouro', body: '#ffc72c', accent: '#8a5a00', metal: 0.45, rough: 0.2, need: { worldGold: 3 }, text: 'Ouro nas 3 copas da Volta ao Mundo' },
+  { id: 'classica', name: t('paint.classica'), body: null, accent: null, need: null },
+  { id: 'noite', name: t('paint.noite'), body: '#1d1d2c', accent: '#39ff88', metal: 0.3, rough: 0.45, need: { stars: 5 }, text: t('need.noite') },
+  { id: 'fogo', name: t('paint.fogo'), body: '#ff3d00', accent: '#ffd000', metal: 0.35, rough: 0.3, need: { daily: 1 }, text: t('need.fogo') },
+  { id: 'bronze', name: t('paint.bronze'), body: '#c07a3e', accent: '#5a3418', metal: 0.45, rough: 0.3, need: { medals: 1 }, text: t('need.bronze') },
+  { id: 'gelo', name: t('paint.gelo'), body: '#bfeaff', accent: '#ffffff', metal: 0.2, rough: 0.2, need: { stars: 15 }, text: t('need.gelo') },
+  { id: 'doce', name: t('paint.doce'), body: '#ff7ad9', accent: '#7af0ff', metal: 0.1, rough: 0.35, need: { streak: 3 }, text: t('need.doce') },
+  { id: 'prata', name: t('paint.prata'), body: '#dfe3ea', accent: '#2a2f3a', metal: 0.45, rough: 0.18, need: { medals: 3 }, text: t('need.prata') },
+  { id: 'galaxia', name: t('paint.galaxia'), body: '#3a1c71', accent: '#ffd23f', metal: 0.3, rough: 0.25, need: { infinite: 5 }, text: t('need.galaxia') },
+  { id: 'ouro', name: t('paint.ouro'), body: '#ffc72c', accent: '#8a5a00', metal: 0.45, rough: 0.2, need: { worldGold: 3 }, text: t('need.ouro') },
 ];
 export const paintById = id => PAINTS.find(p => p.id === id) || PAINTS[0];
 

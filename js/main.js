@@ -13,6 +13,7 @@ import { isTouchDevice } from './touch.js';
 import { Online } from './online.js';
 import { ads } from './ads.js';
 import { MEDALS, medalEmoji, improveBest, countMedals, dayKey, dailyInfo, newDailyState, currentStreak, completeDaily, updateTrackRecord, PAINTS, paintById, paintUnlocked, unlockedPaintIds, paintModel } from './progress.js';
+import { t as tx, lang, setLang, ordinal } from './textos.js';
 
 const POINTS = [15, 12, 10, 8, 6, 4, 2, 1];
 const $ = s => document.querySelector(s);
@@ -89,13 +90,13 @@ class App {
   async _boot() {
     const fill = $('#loadfill');
     const step = async (p, text) => { fill.style.width = p + '%'; $('#loadtext').textContent = text; await new Promise(r => setTimeout(r, 16)); };
-    await step(10, 'Pintando os karts...');
+    await step(10, tx('boot.karts'));
     this._makePortraits();
-    await step(50, 'Desenhando as cidades...');
+    await step(50, tx('boot.cities'));
     for (const t of TRACKS) this.thumbs[t.id] = this._trackThumb(t);
-    await step(70, 'Construindo os prédios...');
+    await step(70, tx('boot.buildings'));
     this.startDemo();
-    await step(100, 'Pronto!');
+    await step(100, tx('boot.ready'));
     this.show('title');
     this._loop();
     // convite: ?sala=CODIGO abre direto a tela online com o código preenchido
@@ -274,7 +275,7 @@ class App {
     const first = steps && this.setupTab !== 'track';
     $('#setupNext').hidden = !first;
     $('#startBtn').hidden = first;
-    $('#setupBack').textContent = steps && this.setupTab === 'track' ? '⬅ Pilotos' : '⬅ Voltar';
+    $('#setupBack').textContent = steps && this.setupTab === 'track' ? tx('nav.racers') : tx('nav.back');
   }
 
   toast(text) {
@@ -336,9 +337,16 @@ class App {
     $('#onlineBtn').addEventListener('click', () => {
       audio.init();
       // dentro de outra página (ex.: pré-visualização) a conexão entre aparelhos é bloqueada
-      if (window.top !== window) { this.toast('O modo online funciona no app: mmsmartinelli.github.io/jogo-marileo'); return; }
+      if (window.top !== window) { this.toast(tx('toast.onlineFrame')); return; }
       audio.play('confirm');
       this.online.open();
+    });
+
+    // idioma: guarda a escolha e recarrega o jogo já no outro idioma
+    $$('#langPick button').forEach(b => {
+      b.classList.toggle('on', b.dataset.lang === lang);
+      b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+      b.addEventListener('click', () => { audio.play('select'); setLang(b.dataset.lang); });
     });
 
     $('#resumeBtn').addEventListener('click', () => this.resume());
@@ -353,7 +361,7 @@ class App {
     $('#infNext').addEventListener('click', () => { this.settings.infCup = Math.min(this.infinite.unlocked, this.settings.infCup + 1); audio.play('select'); this._renderSetup(); });
 
     onKey(code => {
-      if (code === 'KeyM') { const m = audio.toggleMute(); this.toast(m ? '🔇 Som desligado' : '🔊 Som ligado'); }
+      if (code === 'KeyM') { const m = audio.toggleMute(); this.toast(m ? tx('toast.mute') : tx('toast.unmute')); }
       if (this.screen === 'race' && (code === 'Escape' || code === 'KeyP')) this.pause();
       else if (this.screen === 'pause' && (code === 'Escape' || code === 'KeyP')) this.resume();
       else if (code === 'Escape') {
@@ -378,8 +386,8 @@ class App {
       return true;
     };
 
-    window.addEventListener('gamepadconnected', e => this.toast(`🎮 Controle ${e.gamepad.index + 1} conectado!`));
-    window.addEventListener('gamepaddisconnected', e => this.toast(`Controle ${e.gamepad.index + 1} desconectado`));
+    window.addEventListener('gamepadconnected', e => this.toast(tx('toast.padOn', { n: e.gamepad.index + 1 })));
+    window.addEventListener('gamepaddisconnected', e => this.toast(tx('toast.padOff', { n: e.gamepad.index + 1 })));
   }
 
   // ---------- Configuração ----------
@@ -388,7 +396,7 @@ class App {
     const mode = s.mode;
     const cupDef = this._activeCup();
     this._stats = this._progressStats();
-    $('#setupTitle').textContent = { gp: '🏆 Grande Prêmio', race: '🏁 Corrida Rápida', tt: '⏱️ Contra o Relógio' }[mode];
+    $('#setupTitle').textContent = tx(`mode.${mode}`);
     const segOn = (sel, val) => $$(sel + ' button').forEach(b => b.classList.toggle('on', +b.dataset.n === val));
     segOn('#playerCount', s.nPlayers);
     segOn('#lapCount', s.laps);
@@ -414,16 +422,16 @@ class App {
       const pads = connectedGamepads();
       const opts = SOURCES.map(so => {
         const missing = so.id.startsWith('gp') && !pads.includes(+so.id.slice(2));
-        return `<option value="${so.id}" ${so.id === p.source ? 'selected' : ''}>${so.label}${missing ? ' (desconectado)' : ''}</option>`;
+        return `<option value="${so.id}" ${so.id === p.source ? 'selected' : ''}>${so.label}${missing ? tx('src.off') : ''}</option>`;
       }).join('');
       card.innerHTML = `
-        <div class="pnum" style="background:${PLAYER_COLORS[i]}">Jogador ${i + 1}${this.ready[i] && on ? ' ✔' : ''}</div>
+        <div class="pnum" style="background:${PLAYER_COLORS[i]}">${tx('player', { n: i + 1 })}${this.ready[i] && on ? ' ✔' : ''}</div>
         <div class="cin">
         <img class="portrait" src="${this._portraitFor(p.char, p.paint)}" alt="">
         ${this._paintRow(p)}
-        <div class="pick"><button data-d="-1" aria-label="Personagem anterior">◀</button><div><div class="cname">${ch.name}</div><div class="species">${ch.species}</div></div><button data-d="1" aria-label="Próximo personagem">▶</button></div>
-        <button type="button" class="paintbtn" aria-label="Escolher pintura do kart" title="Pintura: ${esc(paintById(p.paint || 'classica').name)}" style="--a:${paintById(p.paint || 'classica').body || ch.color};--b:${paintById(p.paint || 'classica').accent || ch.accent}">🎨</button>
-        <div class="stats">${stat('Velocidade', ch.stats.speed)}${stat('Aceleração', ch.stats.accel)}${stat('Curvas', ch.stats.handling)}${stat('Peso', ch.stats.weight)}</div>
+        <div class="pick"><button data-d="-1" aria-label="${tx('h.prevChar')}">◀</button><div><div class="cname">${ch.name}</div><div class="species">${ch.species}</div></div><button data-d="1" aria-label="${tx('h.nextChar')}">▶</button></div>
+        <button type="button" class="paintbtn" data-label="${tx('paint.btn')}" aria-label="${tx('paint.choose')}" title="${esc(tx('paint.current', { name: paintById(p.paint || 'classica').name }))}" style="--a:${paintById(p.paint || 'classica').body || ch.color};--b:${paintById(p.paint || 'classica').accent || ch.accent}">🎨</button>
+        <div class="stats">${stat(tx('stat.speed'), ch.stats.speed)}${stat(tx('stat.accel'), ch.stats.accel)}${stat(tx('stat.handling'), ch.stats.handling)}${stat(tx('stat.weight'), ch.stats.weight)}</div>
         <select ${on ? '' : 'disabled'}>${opts}</select>
         </div>`;
       card.querySelectorAll('.pick button').forEach(b => b.addEventListener('click', () => this._changeChar(i, +b.dataset.d)));
@@ -457,11 +465,11 @@ class App {
     // copa do Grande Prêmio: as copas da Volta ao Mundo, a Copa Fantasia ou a Copa Infinita
     const cm = $('#cupMode');
     if (!cm.children.length) {
-      for (const c of [...CUPS, { id: 'infinita', emoji: '♾️', name: 'Copa Infinita' }]) {
+      for (const c of [...CUPS, { id: 'infinita', emoji: '♾️', name: tx('cup.infinita') }]) {
         const b = document.createElement('button');
         b.dataset.c = c.id;
         b.dataset.emoji = c.emoji;
-        b.dataset.label = c.name.replace(/^Copa /, '');
+        b.dataset.label = tx(`cup.${c.id}.short`);
         b.title = c.name;
         b.addEventListener('click', () => { this.settings.cup = c.id; audio.play('select'); this._renderSetup(); });
         cm.appendChild(b);
@@ -474,17 +482,17 @@ class App {
       b.innerHTML = `${b.dataset.emoji}<span class="cn"> ${esc(b.dataset.label)}</span>${m ? ' ' + m : ''}`;
     });
     const cupBest = cupDef.infinite ? 0 : this.medals[cupDef.id];
-    $('#cupName').textContent = cupDef.infinite ? '' : `${cupDef.emoji} ${cupDef.name}${cupDef.bonus ? ' (bônus)' : ''}${cupBest ? ` • ${medalEmoji(cupBest)} Melhor: ${cupBest}º` : ''}`;
+    $('#cupName').textContent = cupDef.infinite ? '' : `${cupDef.emoji} ${cupDef.name}${cupDef.bonus ? tx('cup.bonus') : ''}${cupBest ? ` • ${medalEmoji(cupBest)} ${tx('cup.best', { place: ordinal(cupBest) })}` : ''}`;
     $('#infPick').hidden = !cupDef.infinite;
     if (cupDef.infinite) {
       const n = cupDef.number;
-      $('#infName').textContent = `Copa ${n}`;
+      $('#infName').textContent = tx('cup.n', { n });
       $('#infPrev').disabled = n <= 1;
       $('#infNext').disabled = n >= this.infinite.unlocked;
       $('#infNext').textContent = n >= this.infinite.unlocked ? '🔒' : '▶';
       const best = this.infinite.best[n];
-      const ai = cupDef.aiDifficulty < 0.5 ? 'Fácil' : cupDef.aiDifficulty < 1.5 ? 'Normal' : 'Difícil';
-      $('#infInfo').textContent = `${best ? `${medalEmoji(best) ? medalEmoji(best) + ' ' : ''}Melhor: ${best}º lugar` : 'Copa nova!'} • Computador: ${ai}`;
+      const ai = tx(cupDef.aiDifficulty < 0.5 ? 'diff.0' : cupDef.aiDifficulty < 1.5 ? 'diff.1' : 'diff.2');
+      $('#infInfo').textContent = `${best ? `${medalEmoji(best) ? medalEmoji(best) + ' ' : ''}${tx('cup.bestPlace', { place: ordinal(best) })}` : tx('cup.new')}${tx('cup.ai', { level: ai })}`;
     }
     const cup = $('#cupList');
     cup.innerHTML = '';
@@ -528,9 +536,9 @@ class App {
     const el = document.createElement('div');
     el.className = 'track surprise daily' + (s.trackId === info.trackId ? ' on' : '');
     el.appendChild(this._thumbCanvas(info.trackId));
-    el.insertAdjacentHTML('beforeend', `<div class="sname"><small>📅 Desafio do Dia${done ? ' ✔' : ''}</small><span>${t.emoji} ${esc(t.name)}</span></div>` +
+    el.insertAdjacentHTML('beforeend', `<div class="sname"><small>📅 ${tx('daily.card')}${done ? ' ✔' : ''}</small><span>${t.emoji} ${esc(t.name)}</span></div>` +
       `<div class="stars">${this._starLine(info.trackId, 'race')}${streak ? ` • 🔥${streak}` : ''}</div>`);
-    el.title = done ? 'Desafio de hoje feito! Amanhã tem pista nova.' : 'Ganhe as 3 estrelas desta pista hoje';
+    el.title = tx(done ? 'daily.doneTip' : 'daily.todoTip');
     el.addEventListener('click', () => { s.trackId = info.trackId; audio.play('select'); this._renderSetup(); });
     return el;
   }
@@ -541,13 +549,13 @@ class App {
     const el = document.createElement('div');
     el.className = 'track surprise' + (on ? ' on' : '');
     el.appendChild(this._thumbCanvas(id));
-    el.insertAdjacentHTML('beforeend', `<div class="sname"><small>🎲 Surpresa</small><span>${t.emoji} ${esc(t.name)}</span></div>${extra ? `<div class="stars">${extra(id)}</div>` : ''}`);
+    el.insertAdjacentHTML('beforeend', `<div class="sname"><small>${tx('surprise.name')}</small><span>${t.emoji} ${esc(t.name)}</span></div>${extra ? `<div class="stars">${extra(id)}</div>` : ''}`);
     el.addEventListener('click', onPick);
     // o sorteio de outra cidade é um cartão próprio, grande o bastante para o dedo
     const b = document.createElement('button');
     b.className = 'track reroll';
-    b.innerHTML = '<b>🎲</b><span>Sortear outra</span>';
-    b.title = 'Sortear outra cidade surpresa';
+    b.innerHTML = `<b>🎲</b><span>${tx('surprise.again')}</span>`;
+    b.title = tx('surprise.againTip');
     b.addEventListener('click', e => { e.stopPropagation(); onReroll(); });
     const f = document.createDocumentFragment();
     f.append(el, b);
@@ -599,7 +607,7 @@ class App {
     const p = this.settings.players[i];
     const ch = CHARACTERS[p.char];
     const cur = p.paint || 'classica';
-    $('#paintTitle').textContent = `🎨 Pintura do kart: Jogador ${i + 1}`;
+    $('#paintTitle').textContent = tx('paint.titleFor', { n: i + 1 });
     const g = $('#paintGrid');
     g.innerHTML = '';
     for (const pt of PAINTS) {
@@ -682,7 +690,7 @@ class App {
     const players = s.players.slice(0, s.nPlayers).map(p => ({ char: p.char, source: p.source, paint: p.paint && paintUnlocked(paintById(p.paint), st) ? p.paint : undefined }));
     // avisa sobre controles repetidos
     const srcs = players.map(p => p.source);
-    if (new Set(srcs).size !== srcs.length) { this.toast('⚠️ Dois jogadores estão usando o mesmo controle!'); }
+    if (new Set(srcs).size !== srcs.length) { this.toast(tx('toast.samePad')); }
     this._resetReady();
     if (s.mode === 'gp') {
       const used = new Set(players.map(p => p.char));
@@ -755,7 +763,7 @@ class App {
     // online a corrida continua para os amigos: só mostra o menu
     this.paused = !online;
     $('#restartBtn').hidden = online;
-    $('#quitBtn').textContent = online ? '🚪 Sair da sala' : '🏠 Sair para o menu';
+    $('#quitBtn').textContent = online ? tx('h.leaveRoom') : tx('h.quit');
     audio.play('back');
     this.show('pause');
     ads.gameplayStop();
@@ -794,9 +802,9 @@ class App {
       });
       this.stars[def.id] = now.map((n, i) => n.done || !!prev[i]);
       save('marileo_stars', this.stars);
-      chalHTML = `<h3>⭐ Desafios — ${def.name}</h3>` + now.map(n => `
+      chalHTML = `<h3>${tx('res.chalTitle', { track: def.name })}</h3>` + now.map(n => `
         <div class="chal ${n.done ? 'done' : ''}"><span class="star">⭐</span><div>${n.c.text}
-        <div class="sub">${n.done ? 'Conseguiu: ' + n.who.map(k => k.netName ? esc(k.netName) : 'J' + (k.playerIndex + 1)).join(', ') : (n.wasDone ? 'Já conquistado antes' : 'Ainda não...')}</div></div></div>`).join('');
+        <div class="sub">${n.done ? tx('res.by', { who: n.who.map(k => (k.netName ? esc(k.netName) : tx('pn', { n: k.playerIndex + 1 }))).join(', ') }) : tx(n.wasDone ? 'res.before' : 'res.notYet')}</div></div></div>`).join('');
       const total = TRACKS.reduce((a, t) => a + (this.stars[t.id] || []).filter(Boolean).length, 0);
       // 📅 Desafio do Dia: as 3 estrelas da pista de hoje (vale somar tentativas no mesmo dia)
       const today = dayKey();
@@ -805,26 +813,26 @@ class App {
         if (got === 3 && completeDaily(this.daily, today)) {
           save('marileo_daily', this.daily);
           const n = this.daily.streak;
-          chalHTML += `<div class="chal done"><span class="star">📅</span><div><b>DESAFIO DO DIA COMPLETO!</b><div class="sub">🔥 ${n} ${n === 1 ? 'dia' : 'dias seguidos'} • Amanhã tem pista nova</div></div></div>`;
+          chalHTML += `<div class="chal done"><span class="star">📅</span><div><b>${tx('res.dailyDone')}</b><div class="sub">${tx(n === 1 ? 'res.day1' : 'res.days', { n })}</div></div></div>`;
         } else if (got < 3) {
-          chalHTML += `<div class="chal"><span class="star">📅</span><div>Desafio do Dia<div class="sub">${3 - got === 1 ? 'Falta 1 estrela' : `Faltam ${3 - got} estrelas`} nesta pista hoje</div></div></div>`;
+          chalHTML += `<div class="chal"><span class="star">📅</span><div>${tx('daily.name')}<div class="sub">${tx(3 - got === 1 ? 'res.missing1' : 'res.missing', { n: 3 - got })}</div></div></div>`;
         }
       }
       const md = countMedals(this.medals, this.infinite.best);
-      chalHTML += `<p class="hint">Total de estrelas: <b>${total} / ${TRACKS.length * 3}</b>${def.generated ? ' (pistas fixas)' : ''}${md.gold + md.silver + md.bronze ? ` • Medalhas: ${MEDALS[0]}${md.gold} ${MEDALS[1]}${md.silver} ${MEDALS[2]}${md.bronze}` : ''}</p>`;
+      chalHTML += `<p class="hint">${tx('res.totalStars')} <b>${total} / ${TRACKS.length * 3}</b>${def.generated ? tx('res.fixedOnly') : ''}${md.gold + md.silver + md.bronze ? `${tx('res.medals')}${MEDALS[0]}${md.gold} ${MEDALS[1]}${md.silver} ${MEDALS[2]}${md.bronze}` : ''}</p>`;
     } else {
       const best = Math.min(...humans.map(k => k.finishTime));
       const rec = this.records[def.id];
       const isRec = !rec || best < rec;
       if (isRec) { this.records[def.id] = best; save('marileo_tt', this.records); }
-      chalHTML = `<h3>⏱️ Tempos</h3>` + humans.map(k => `
-        <div class="chal done"><span class="star">🏁</span><div><b>J${k.playerIndex + 1} ${k.ch.name}</b>: ${formatTime(k.finishTime)}
-        <div class="sub">Voltas: ${k.lapTimes.map(formatTime).join(' • ')}</div></div></div>`).join('') +
-        `<div class="chal ${isRec ? 'done' : ''}"><span class="star">🏆</span><div>${isRec ? 'NOVO RECORDE!' : 'Recorde'}: ${formatTime(this.records[def.id])}</div></div>`;
+      chalHTML = `<h3>${tx('res.times')}</h3>` + humans.map(k => `
+        <div class="chal done"><span class="star">🏁</span><div><b>${tx('pn', { n: k.playerIndex + 1 })} ${k.ch.name}</b>: ${formatTime(k.finishTime)}
+        <div class="sub">${tx('res.laps')}${k.lapTimes.map(formatTime).join(' • ')}</div></div></div>`).join('') +
+        `<div class="chal ${isRec ? 'done' : ''}"><span class="star">🏆</span><div>${tx(isRec ? 'res.newRecord' : 'res.record')}: ${formatTime(this.records[def.id])}</div></div>`;
     }
     chalHTML += this._recordLines(race);
     // 🎨 desbloqueios novos
-    if (!cfg.online) chalHTML += this._newUnlocks().map(pt => `<div class="chal done unlock"><span class="star paintdot" style="--a:${pt.body};--b:${pt.accent}"></span><div><b>NOVA PINTURA LIBERADA: ${esc(pt.name)}!</b><div class="sub">Escolha no botão 🎨 do seu piloto</div></div></div>`).join('');
+    if (!cfg.online) chalHTML += this._newUnlocks().map(pt => `<div class="chal done unlock"><span class="star paintdot" style="--a:${pt.body};--b:${pt.accent}"></span><div><b>${esc(tx('res.newPaint', { name: pt.name }))}</b><div class="sub">${tx('res.newPaintTip')}</div></div></div>`).join('');
     $('#challenges').innerHTML = chalHTML;
 
     // pontos do GP
@@ -845,15 +853,15 @@ class App {
     const rows = res.map((r, i) => {
       const k = r.kart;
       const tag = cfg.online
-        ? (k.netHuman ? `<span class="tag" style="background:${k.human ? '#ffb020' : '#7c3aed'}">${k.human ? 'você' : '🌐'}</span>` : '')
-        : (k.human ? `<span class="tag" style="background:${PLAYER_COLORS[k.playerIndex]}">J${k.playerIndex + 1}</span>` : '');
-      const pts = cfg.mode === 'gp' ? `<td class="pts">+${r.points} • ${this.gp.points[r.key]} pts</td>` : '';
-      return `<tr class="${k.human ? 'human' : ''}"><td>${i + 1}º</td><td><img src="${this._portraitFor(k.charIndex, k.paintId)}">${esc(k.netName || k.ch.name)}${tag}</td>
+        ? (k.netHuman ? `<span class="tag" style="background:${k.human ? '#ffb020' : '#7c3aed'}">${k.human ? tx('res.you') : '🌐'}</span>` : '')
+        : (k.human ? `<span class="tag" style="background:${PLAYER_COLORS[k.playerIndex]}">${tx('pn', { n: k.playerIndex + 1 })}</span>` : '');
+      const pts = cfg.mode === 'gp' ? `<td class="pts">+${r.points} • ${tx('res.pts', { n: this.gp.points[r.key] })}</td>` : '';
+      return `<tr class="${k.human ? 'human' : ''}"><td>${ordinal(i + 1)}</td><td><img src="${this._portraitFor(k.charIndex, k.paintId)}">${esc(k.netName || k.ch.name)}${tag}</td>
         <td>${r.estimated ? '~' : ''}${formatTime(r.time)}</td>${pts}</tr>`;
     }).join('');
     $('#resultsTable').innerHTML = rows;
     const gcup = cfg.mode === 'gp' ? this.gp.cup : null;
-    const title = gcup ? `${gcup.infinite ? `Copa ${gcup.number} • ` : ''}Corrida ${this.gp.index + 1}/${gcup.tracks.length} — ${def.name}` : def.name;
+    const title = gcup ? `${gcup.infinite ? `${tx('cup.n', { n: gcup.number })} • ` : ''}${tx('res.gpTitle', { n: this.gp.index + 1, total: gcup.tracks.length, track: def.name })}` : def.name;
     $('#resultsTitle').textContent = title;
 
     const acts = $('#resultsActions');
@@ -861,21 +869,21 @@ class App {
     const btn = (label, cls, fn) => { const b = document.createElement('button'); b.className = cls; b.textContent = label; b.addEventListener('click', () => { audio.play('confirm'); fn(); }); acts.appendChild(b); };
     if (cfg.online) {
       // continua na mesma sala: volta para escolher piloto, pista e dificuldade
-      btn('🔄 Jogar novamente', 'big go', () => this.online.backToLobby(this.online.isHost));
-      if (this.online.isHost) btn('⚡ Revanche: mesma pista', 'mid', () => this.online.rematch());
-      btn('🚪 Sair da sala', 'mid ghost', () => this.online.leave());
+      btn(tx('res.playAgain'), 'big go', () => this.online.backToLobby(this.online.isHost));
+      if (this.online.isHost) btn(tx('res.rematch'), 'mid', () => this.online.rematch());
+      btn(tx('h.leaveRoom'), 'mid ghost', () => this.online.leave());
     } else if (cfg.mode === 'gp') {
       if (this.gp.index < this.gp.cup.tracks.length - 1) {
         const next = getTrack(this.gp.cup.tracks[this.gp.index + 1]);
-        btn(`▶ Próxima: ${next.name}`, 'big go', () => this._adBreak(() => { this.gp.index++; this.startGPRace(); }, cfg));
+        btn(tx('res.next', { track: next.name }), 'big go', () => this._adBreak(() => { this.gp.index++; this.startGPRace(); }, cfg));
       } else {
-        btn('🏆 Ver o pódio!', 'big go', () => this.showPodium());
+        btn(tx('res.seePodium'), 'big go', () => this.showPodium());
       }
-      btn('🏠 Sair', 'mid ghost', () => this.toMenu());
+      btn(tx('res.exit'), 'mid ghost', () => this.toMenu());
     } else {
-      btn('🔄 Correr de novo', 'big go', () => this._adBreak(() => this.startRace(cfg), cfg));
-      btn('🗺️ Outra pista', 'mid', () => { this.startDemo(); this.setupTab = 'track'; this.show('setup'); });
-      btn('🏠 Menu', 'mid ghost', () => this.toMenu());
+      btn(tx('res.again'), 'big go', () => this._adBreak(() => this.startRace(cfg), cfg));
+      btn(tx('res.otherTrack'), 'mid', () => { this.startDemo(); this.setupTab = 'track'; this.show('setup'); });
+      btn(tx('res.menu'), 'mid ghost', () => this.toMenu());
     }
     this.show('results');
   }
@@ -891,8 +899,8 @@ class App {
     save('marileo_recs', this.trackRecs);
     const r = this.trackRecs[id];
     let html = '';
-    if (r.lap) html += `<div class="chal ${up.lap ? 'done' : ''}"><span class="star">⚡</span><div>${up.lap ? '<b>NOVO RECORDE DE VOLTA!</b> ' : 'Melhor volta na pista: '}${formatTime(r.lap)}${up.lap && up.prevLap ? `<div class="sub">Antes: ${formatTime(up.prevLap)}</div>` : ''}</div></div>`;
-    if (up.place && up.prevPlace && medalEmoji(r.place)) html += `<div class="chal done"><span class="star">${medalEmoji(r.place)}</span><div>Sua melhor colocação aqui: <b>${r.place}º</b> (antes ${up.prevPlace}º)</div></div>`;
+    if (r.lap) html += `<div class="chal ${up.lap ? 'done' : ''}"><span class="star">⚡</span><div>${up.lap ? `<b>${tx('res.newLap')}</b> ` : tx('res.bestLap')}${formatTime(r.lap)}${up.lap && up.prevLap ? `<div class="sub">${tx('res.prevLap', { time: formatTime(up.prevLap) })}</div>` : ''}</div></div>`;
+    if (up.place && up.prevPlace && medalEmoji(r.place)) html += `<div class="chal done"><span class="star">${medalEmoji(r.place)}</span><div>${tx('res.bestPlace', { place: ordinal(r.place), prev: ordinal(up.prevPlace) })}</div></div>`;
     return html;
   }
 
@@ -919,11 +927,11 @@ class App {
       return { key, pts: g.points[key], info };
     }).sort((a, b) => b.pts - a.pts);
     const box = $('#podiumBox');
-    const step = (e, n) => e ? `<div class="step p${n}"><img src="${this._portraitFor(e.info.char, e.info.paint)}"><div>${e.info.name}${e.info.human ? ` (J${e.info.playerIndex + 1})` : ''}</div><div>${e.pts} pts</div><div class="block">${n}</div></div>` : '';
+    const step = (e, n) => e ? `<div class="step p${n}"><img src="${this._portraitFor(e.info.char, e.info.paint)}"><div>${e.info.name}${e.info.human ? ` (${tx('pn', { n: e.info.playerIndex + 1 })})` : ''}</div><div>${tx('res.pts', { n: e.pts })}</div><div class="block">${n}</div></div>` : '';
     box.innerHTML = step(entries[1], 2) + step(entries[0], 1) + step(entries[2], 3);
-    $('#podiumTable').innerHTML = entries.map((e, i) => `<tr class="${e.info.human ? 'human' : ''}"><td>${i + 1}º</td><td><img src="${this._portraitFor(e.info.char, e.info.paint)}">${e.info.name}${e.info.human ? ` <span class="tag" style="background:${PLAYER_COLORS[e.info.playerIndex]}">J${e.info.playerIndex + 1}</span>` : ''}</td><td class="pts">${e.pts} pts</td></tr>`).join('');
+    $('#podiumTable').innerHTML = entries.map((e, i) => `<tr class="${e.info.human ? 'human' : ''}"><td>${ordinal(i + 1)}</td><td><img src="${this._portraitFor(e.info.char, e.info.paint)}">${e.info.name}${e.info.human ? ` <span class="tag" style="background:${PLAYER_COLORS[e.info.playerIndex]}">${tx('pn', { n: e.info.playerIndex + 1 })}</span>` : ''}</td><td class="pts">${tx('res.pts', { n: e.pts })}</td></tr>`).join('');
     const humanWin = entries[0] && entries[0].info.human;
-    $('#podiumTitle').textContent = humanWin ? `🏆 J${entries[0].info.playerIndex + 1} é o grande campeão! 🏆` : '🏆 Campeões da Copa! 🏆';
+    $('#podiumTitle').textContent = humanWin ? tx('pod.champion', { n: entries[0].info.playerIndex + 1 }) : tx('h.podium');
     const acts = $('#podiumActions');
     acts.innerHTML = '';
     const btn = (label, cls, fn) => {
@@ -939,8 +947,8 @@ class App {
       const before = this.medals[g.cup.id];
       if (improveBest(this.medals, g.cup.id, hPlace)) save('marileo_medals', this.medals);
       const m = medalEmoji(hPlace);
-      if (m && (!before || hPlace < before)) note = `${m} Medalha de ${['ouro', 'prata', 'bronze'][hPlace - 1]} na ${g.cup.name}!`;
-      else if (!m && !before) note = 'Termine entre os 3 primeiros para ganhar uma medalha.';
+      if (m && (!before || hPlace < before)) note = `${m} ${tx(`pod.medal${hPlace}`, { cup: g.cup.name })}`;
+      else if (!m && !before) note = tx('pod.needTop3');
     }
     if (g.cup.infinite) {
       // melhor colocação de um jogador na classificação final da copa
@@ -950,22 +958,22 @@ class App {
         const inf = this.infinite;
         inf.best[n] = Math.min(inf.best[n] || 99, place);
         const won = place <= 3;
-        if (won && inf.unlocked < n + 1) { inf.unlocked = n + 1; note = `${medalEmoji(place)} 🔓 Copa ${n + 1} liberada!`; }
-        else if (!won && inf.unlocked <= n) note = `Termine entre os 3 primeiros para liberar a Copa ${n + 1}.`;
+        if (won && inf.unlocked < n + 1) { inf.unlocked = n + 1; note = `${medalEmoji(place)} ${tx('pod.unlocked', { n: n + 1 })}`; }
+        else if (!won && inf.unlocked <= n) note = tx('pod.needUnlock', { n: n + 1 });
         this._saveInfinite();
       }
       const again = num => { Object.assign(g, { index: 0, points: {}, grid: null, cup: infiniteCup(num) }); this.startGPRace(); };
       if (this.infinite.unlocked > n) {
-        btn('▶ Próxima copa', 'big go', () => { this.settings.infCup = n + 1; save('marileo_settings', this.settings); again(n + 1); });
+        btn(tx('pod.nextCup'), 'big go', () => { this.settings.infCup = n + 1; save('marileo_settings', this.settings); again(n + 1); });
       } else {
-        btn('🔄 Tentar de novo', 'big go', () => again(n));
+        btn(tx('pod.retry'), 'big go', () => again(n));
       }
     }
     const fresh = this._newUnlocks();
-    if (fresh.length) note = (note ? note + ' ' : '') + `🎨 Nova pintura: ${fresh.map(p => p.name).join(', ')}!`;
+    if (fresh.length) note = (note ? note + ' ' : '') + tx('pod.newPaint', { names: fresh.map(p => p.name).join(', ') });
     $('#podiumNote').textContent = note;
     $('#podiumNote').hidden = !note;
-    btn('🏠 Menu principal', g.cup.infinite ? 'mid ghost' : 'big', () => this.toMenu());
+    btn(tx('pod.menu'), g.cup.infinite ? 'mid ghost' : 'big', () => this.toMenu());
     audio.play('finish');
     this.show('podium');
   }
@@ -974,7 +982,7 @@ class App {
   _navButtons() {
     const sc = document.getElementById(this.screen);
     if (!sc) return [];
-    return [...sc.querySelectorAll('.menu button, .tabs:not([hidden]) button, .actions button')].filter(b => b.offsetParent !== null);
+    return [...sc.querySelectorAll('.menu button, .langpick button, .tabs:not([hidden]) button, .actions button')].filter(b => b.offsetParent !== null);
   }
 
   _applyFocus() {

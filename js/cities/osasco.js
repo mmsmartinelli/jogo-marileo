@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { lerp } from '../utils.js';
 import { box, cyl, sphere, beam, geo, person, SKINS, SHIRTS, UP } from './common.js';
+import { t as frase } from '../textos.js';
 
 // Grupo interno com a origem na frente do terreno (lado da pista), que se estende para -z.
 function front(g, d) { const inner = new THREE.Group(); inner.position.z = d / 2; g.add(inner); inner.updateMatrixWorld(true); return inner; }
@@ -40,7 +41,7 @@ export const OSASCO_LANDMARKS = {
       f.add(box(8.6, 0.25, 1.2, ctx.P(0xdddddd), 0, 2.2, -0.9));
       for (let k = 0; k < 6; k++) { const a = box(10 / 6, 0.15, 3, ctx.P(k % 2 ? 0xffffff : 0xe8262a), -5 + 10 / 12 + k * 10 / 6, 5.1, -0.4); a.rotation.x = 0.35; f.add(a); }
       for (const x of [-4, 4]) for (const z of [-6, -2]) { const wh = cyl(0.6, 0.6, 0.4, ctx.P(0x222222), x, 0.6, z, 12); wh.rotation.z = Math.PI / 2; f.add(wh); }
-      const s = ctx.sign('DOGÃO DO LEO', 10, 3.1, { bg: '#ffc81a', fg: '#d11a2a', border: '#d11a2a' });
+      const s = ctx.sign(frase('sign.dogao'), 10, 3.1, { bg: '#ffc81a', fg: '#d11a2a', border: '#d11a2a' });
       s.position.set(0, 6.8, -1.4); f.add(s);
       // cachorro-quente gigante girando no alto (animado)
       const hd = hotDog(ctx, rand);
@@ -71,7 +72,7 @@ export const OSASCO_LANDMARKS = {
   shopping: {
     w: 80, d: 66,
     build(ctx, g, o) {
-      const L = { name: 'SHOPPING DA GATINHA', wall: 0xe9e2d6, accent: 0x1f5fbf, signBg: '#1f5fbf', signFg: '#ffffff', ...o };
+      const L = { name: frase('sign.mallMari'), wall: 0xe9e2d6, accent: 0x1f5fbf, signBg: '#1f5fbf', signFg: '#ffffff', ...o };
       const f = front(g, 66), rand = ctx.rand;
       const lotD = 22, bw = 74, bh = 17, bd = 44;
       const lot = geo(new THREE.PlaneGeometry(bw + 6, lotD).rotateX(-Math.PI / 2), ctx.P(0x4a4b52, 'flat'), 0, 0.1, -lotD / 2); f.add(lot);
@@ -98,7 +99,7 @@ export const OSASCO_LANDMARKS = {
       s.position.set(0, bh + 4.6, -lotD - 0.2); f.add(s);
       // totem
       f.add(box(3, 22, 3, ctx.P(L.accent), -bw / 2 + 4, 11, -2));
-      const tt = ctx.sign('SHOPPING', 9, 1.8, { bg: L.signBg, fg: L.signFg });
+      const tt = ctx.sign(frase('sign.mall'), 9, 1.8, { bg: L.signBg, fg: L.signFg });
       tt.position.set(-bw / 2 + 4, 23.5, -1.2); f.add(tt);
     },
   },
@@ -113,7 +114,7 @@ export const OSASCO_LANDMARKS = {
       for (const [w, d, x, z] of [[W, 1, 0, -D], [1, D, -W / 2, -D / 2], [1, D, W / 2, -D / 2], [W / 2 - 7, 1, -W / 4 - 3.5, 0], [W / 2 - 7, 1, W / 4 + 3.5, 0]]) f.add(box(w, 2.6, d, cream, x, 1.3, z));
       for (const x of [-6.5, 6.5]) f.add(box(2.2, 9, 2.2, ctx.P(0xd9c8a4), x, 4.5, 0));
       f.add(box(15.4, 2, 2.4, ctx.P(0xd04a8a), 0, 9.6, 0));
-      const s = ctx.sign('CONDOMÍNIO DAS FLORES', 14, 2.3, { bg: '#d04a8a', fg: '#fff3a0' });
+      const s = ctx.sign(frase('sign.condo'), 14, 2.3, { bg: '#d04a8a', fg: '#fff3a0' });
       s.position.set(0, 9.6, 1.2); f.add(s);
       f.add(box(4, 3, 3, ctx.P(0xd9c8a4), 9.5, 1.5, -3.5));
       f.add(geo(new THREE.PlaneGeometry(18, 9).rotateX(-Math.PI / 2), ctx.P(0x3fc2ff, 'glow'), 0, 0.25, -46));
@@ -154,7 +155,7 @@ export const OSASCO_LANDMARKS = {
         for (const [dx, dy] of [[-1.3, -1], [-0.45, -1.6], [0.45, -1.6], [1.3, -1]]) { c.beginPath(); c.arc(cx + dx * r, cy + dy * r, r * 0.45, 0, 7); c.fill(); }
       };
       f.add(box(24, 4.5, 2, ctx.P(navy), 0, 2.25, -3));
-      const s1 = ctx.sign('   CENTRO DO LEÃO', 22, 3.6, { bg: '#1d2b6b', fg: '#ffd56a', frame: navy, draw: paw });
+      const s1 = ctx.sign(frase('sign.lionCenter'), 22, 3.6, { bg: '#1d2b6b', fg: '#ffd56a', frame: navy, draw: paw });
       s1.position.set(0, 2.4, -1.8); f.add(s1);
       for (const x of [-18, -14, 14, 18]) {
         f.add(cyl(0.12, 0.12, 12, ctx.P(0xdddddd), x, 6, -6, 5));
@@ -162,13 +163,13 @@ export const OSASCO_LANDMARKS = {
       }
       const add = (xl, zl, w, h, d, type) => { const c = ctx.world(f, xl, 0, zl); ctx.addBuilding({ x: c.x, y: ctx.gl, z: c.z, w, h, d, rot: g.rotation.y, type }); return c; };
       add(-26, -36, 44, 16, 26, 'office');
-      const s3 = ctx.sign('   BANCO DO LEÃO', 26, 4.6, { bg: '#1d2b6b', fg: '#ffd56a', frame: navy, draw: paw });
+      const s3 = ctx.sign(frase('sign.lionBank'), 26, 4.6, { bg: '#1d2b6b', fg: '#ffd56a', frame: navy, draw: paw });
       s3.position.set(-26, 12, -22.6); f.add(s3);
       add(28, -60, 36, 13, 22, 'office');
       add(22, -30, 20, 52, 20, 'glass');
       f.add(box(20.6, 5, 20.6, ctx.P(navy), 22, 52 + 2.5, -30));
       f.add(box(20.8, 0.8, 20.8, ctx.P(gold, 'metal'), 22, 55.4, -30));
-      const s2 = ctx.sign('   BANCO DO LEÃO', 19, 4, { bg: '#1d2b6b', fg: '#ffd56a', frame: navy, draw: paw });
+      const s2 = ctx.sign(frase('sign.lionBank'), 19, 4, { bg: '#1d2b6b', fg: '#ffd56a', frame: navy, draw: paw });
       s2.position.set(22, 52 + 8.5, -19.6); f.add(s2);
       f.add(box(19, 6.5, 0.4, ctx.P(navy), 22, 60.5, -19.9));
       for (let n = 0; n < 20; n++) { const c = ctx.world(f, (rand() - 0.5) * 100, 0, -14 - rand() * 64); ctx.tree(c.x, c.z, 0.8 + rand() * 0.6); }
@@ -184,7 +185,7 @@ export const OSASCO_LANDMARKS = {
       f.add(geo(new THREE.RingGeometry(9, 12.5, 32).rotateX(-Math.PI / 2), ctx.P(0xd9cdb0, 'flat'), 0, 0.14, -26));
       f.add(geo(new THREE.CircleGeometry(9, 24).rotateX(-Math.PI / 2), ctx.P(0xd9cdb0, 'flat'), 0, 0.14, -26));
       f.add(cyl(3, 3.6, 3.5, ctx.P(0xbdb6a6), 0, 1.75, -26, 14));
-      const pl = ctx.sign('PRAÇA DOS POMBOS', 5.2, 1.0, { bg: '#2c3e50', fg: '#ffffff' });
+      const pl = ctx.sign(frase('sign.pigeonSquare'), 5.2, 1.0, { bg: '#2c3e50', fg: '#ffffff' });
       pl.position.set(0, 1.9, -22.3); f.add(pl);
       for (const a of [0.6, 2.2, 3.8, 5.4]) {
         const bench = box(4, 0.3, 1.2, ctx.P(0x8a5a2a), Math.cos(a) * 15, 0.9, -26 + Math.sin(a) * 15); bench.rotation.y = -a + Math.PI / 2; f.add(bench);
@@ -234,7 +235,7 @@ export const OSASCO_LANDMARKS = {
       g.add(box(64, 0.05, 0.3, ctx.P(0xffd23f, 'flat'), 0, 1.23, rz + 1.9));
       for (let x = -28; x <= 28; x += 8) g.add(cyl(0.2, 0.2, 5, ctx.P(0x888888, 'metal'), x, 3.6, rz + 4.6, 6));
       const roof = box(66, 0.4, 7, ctx.P(0xcc2a2a), 0, 6.2, rz + 3.5); roof.rotation.x = 0.08; g.add(roof);
-      const s = ctx.sign('ESTAÇÃO OSASCO', 16, 2.7, { bg: '#cc2a2a', fg: '#ffffff' });
+      const s = ctx.sign(frase('sign.station'), 16, 2.7, { bg: '#cc2a2a', fg: '#ffffff' });
       s.position.set(0, 7.9, rz + 6.4); g.add(s);
       for (let k = 0; k < 6; k++) g.add(person(ctx.mats, -20 + k * 7 + ctx.rand() * 3, rz + 4 + ctx.rand(), SHIRTS[k % 6], SKINS[k % 4]));
       // trem: 4 vagões que entram por um túnel e saem pelo outro
@@ -297,7 +298,7 @@ export const OSASCO_LANDMARKS = {
         g.add(beam(a1, a2, 0.32, pink, 5));
         if (k + 3 <= 24) { g.add(beam(a1, b2, 0.2, pinkThin, 4)); g.add(beam(a2, b1, 0.2, pinkThin, 4)); }
       }
-      const s = ctx.sign('PONTE METÁLICA', 11, 1.9, { bg: '#1c1c28', fg: '#ff8ae4' });
+      const s = ctx.sign(frase('sign.bridge'), 11, 1.9, { bg: '#1c1c28', fg: '#ff8ae4' });
       s.position.set(-(e + 8.5), 4.6, -span - 6); s.rotation.y = Math.PI; g.add(s);
       g.add(cyl(0.2, 0.2, 3.5, ctx.P(0x555555), -(e + 8.5), 2.2, -span - 5.8, 5));
     },
@@ -423,7 +424,7 @@ export function buildOsascoBridge(ctx) {
   const light = new THREE.PointLight(0xff3ad0, 60, 90, 1.4);
   light.position.copy(P(0, 0, deckAt(0) + H * 0.6));
   ctx.group.add(light);
-  const sg = ctx.sign('PONTE METÁLICA', 11, 1.9, { bg: '#1c1c28', fg: '#ff8ae4' });
+  const sg = ctx.sign(frase('sign.bridge'), 11, 1.9, { bg: '#1c1c28', fg: '#ff8ae4' });
   sg.position.copy(P(-half - 10, -(e + 3), deckAt(-half - 10) + 3.2));
   sg.rotation.y = Math.atan2(-tx, -tz);
   sg.add(cyl(0.2, 0.2, 3, ctx.P(0x555555), 0, -1.6, -0.2, 5));
@@ -453,7 +454,7 @@ export function buildOsascoRail(ctx) {
   S.add(box(0.3, 0.05, 64, ctx.P(0xffd23f, 'flat'), 1.9, 1.23, 0));
   for (let z = -28; z <= 28; z += 8) S.add(cyl(0.2, 0.2, 5, ctx.P(0x888888, 'metal'), 4.6, 3.6, z, 6));
   const roof = box(7, 0.4, 66, ctx.P(0xcc2a2a), 3.5, 6.2, 0); roof.rotation.z = -0.08; S.add(roof);
-  const s = ctx.sign('ESTAÇÃO OSASCO', 16, 2.7, { bg: '#cc2a2a', fg: '#ffffff' });
+  const s = ctx.sign(frase('sign.station'), 16, 2.7, { bg: '#cc2a2a', fg: '#ffffff' });
   s.position.set(6.3, 7.8, 0); s.rotation.y = Math.PI / 2; S.add(s);
   S.position.set(R.x, gl, R.station);
   st.add(S);
