@@ -305,12 +305,15 @@ class App {
     ads.onPause = () => audio.hold('ad', true);
     ads.onResume = () => audio.hold('ad', false);
     ads.isSoundOn = () => !audio.muted;
-    ads.onOpenUrl = url => {
+    // página de fora: nos apps abre no navegador do aparelho; no site, em outra aba
+    const openOutside = url => {
       if (window.AndroidApp && window.AndroidApp.openUrl) window.AndroidApp.openUrl(url);
       else if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.openurl) window.webkit.messageHandlers.openurl.postMessage(url);
       else window.open(url, '_blank', 'noopener,noreferrer');
     };
+    ads.onOpenUrl = openOutside;
     ads.init();
+    $('#privLink').addEventListener('click', e => { e.preventDefault(); audio.play('select'); openOutside(e.currentTarget.href); });
 
     $$('[data-mode]').forEach(b => b.addEventListener('click', () => {
       audio.play('confirm');

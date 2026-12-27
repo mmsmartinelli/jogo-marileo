@@ -623,6 +623,13 @@ body.touchmode #title .hint { display: none; }
   #title .hint { display: none; }
 }
 
+/* Política de privacidade: link pequeno no rodapé do Como Jogar (não tira o botão do centro) */
+#howto .actions { position: relative; }
+.privlink {
+  position: absolute; right: 0; top: calc(50% - 3px); transform: translateY(-50%); min-height: 40px; padding: 0 6px;
+  display: inline-flex; align-items: center; font-size: 14px; color: #cfd3ff; text-underline-offset: 3px;
+}
+
 /* Troca de idioma: canto de cima da tela inicial */
 .langpick { position: absolute; top: max(8px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); display: flex; gap: 6px; }
 .langpick button {

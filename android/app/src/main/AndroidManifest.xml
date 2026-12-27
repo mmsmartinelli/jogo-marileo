@@ -29,12 +29,16 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- links de convite das salas online abrem direto no app -->
+            <!-- links de convite das salas online abrem direto no app. Só o endereço do jogo:
+                 as outras páginas do site (política de privacidade...) são do navegador -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="mmsmartinelli.github.io" android:pathPrefix="/jogo-marileo" />
+                <data android:scheme="https" android:host="mmsmartinelli.github.io" />
+                <data android:path="/jogo-marileo" />
+                <data android:path="/jogo-marileo/" />
+                <data android:path="/jogo-marileo/index.html" />
             </intent-filter>
         </activity>
     </application>

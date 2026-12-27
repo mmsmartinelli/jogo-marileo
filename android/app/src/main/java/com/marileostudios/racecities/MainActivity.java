@@ -148,9 +148,14 @@ public class MainActivity extends Activity {
         } catch (Exception e) { /* sem suporte: o registro falha sozinho */ }
     }
 
+    // Só o endereço do jogo (com ou sem ?sala=...). As outras páginas do site, como a política de
+    // privacidade, abrem no navegador: aqui dentro elas reiniciariam o jogo.
     static boolean isSite(Uri u) {
-        return u != null && "https".equals(u.getScheme()) && SITE_HOST.equals(u.getHost())
-            && u.getPath() != null && u.getPath().startsWith(SITE_PATH);
+        return u != null && "https".equals(u.getScheme()) && SITE_HOST.equals(u.getHost()) && isGamePath(u.getPath());
+    }
+
+    static boolean isGamePath(String p) {
+        return SITE_PATH.equals(p) || (SITE_PATH + "/").equals(p) || (SITE_PATH + "/index.html").equals(p);
     }
 
     static boolean isLocal(Uri u) {

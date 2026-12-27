@@ -109,6 +109,8 @@ const TEXTS = {
   "h.t5": ["Cuidado com <b>táxis, ônibus, camelos, cangurus</b>, hidrantes jorrando e bandos de pombos!", "Watch out for <b>taxis, buses, camels, kangaroos</b>, bursting hydrants and flocks of pigeons!"],
   "h.t6": ["Cada cidade tem <b>3 desafios ⭐</b>. Complete todos e dê a volta ao mundo!", "Every city has <b>3 challenges ⭐</b>. Beat them all around the world!"],
   "h.howOk": ["Entendi! 👍", "Got it! 👍"],
+  "h.privacy": ["Privacidade", "Privacy"],
+  "url.privacy": ["https://mmsmartinelli.github.io/jogo-marileo/privacidade.html", "https://mmsmartinelli.github.io/jogo-marileo/privacy.html"],
   "h.paused": ["Pausado", "Paused"],
   "h.resume": ["▶ Continuar", "▶ Resume"],
   "h.restart": ["🔄 Reiniciar corrida", "🔄 Restart race"],
@@ -478,7 +480,7 @@ export function applyPage(doc) {
   if (IDX === 0) return;
   doc.documentElement.lang = 'en';
   doc.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
-  for (const [data, attr] of [['i18nAria', 'aria-label'], ['i18nPh', 'placeholder'], ['i18nAlt', 'alt'], ['i18nContent', 'content']]) {
+  for (const [data, attr] of [['i18nAria', 'aria-label'], ['i18nPh', 'placeholder'], ['i18nAlt', 'alt'], ['i18nContent', 'content'], ['i18nHref', 'href']]) {
     const sel = `[data-${data.replace(/[A-Z]/g, c => '-' + c.toLowerCase())}]`;
     doc.querySelectorAll(sel).forEach(el => el.setAttribute(attr, t(el.dataset[data])));
   }
