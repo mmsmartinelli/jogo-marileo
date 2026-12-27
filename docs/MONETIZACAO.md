@@ -15,7 +15,8 @@ Convenções: **[F#]** = fonte na lista do fim (consultadas em 13/11/2026, salvo
 - **Patrocinador local** só depois de ter jogadores.
 - **Quando ligar (decidido em 27/12/2026):** numa atualização, depois que a Apple aprovar a versão sem propaganda.
 - **Países:** hoje o jogo está **só na App Store do Brasil** (conferido pelo Diretor em 27/12/2026, 07:14; decisão de lançamento de 13/11/2026). O CEO disse em 27/12/2026 que quer o jogo **grátis no mundo todo**: abrir os países é uma mudança, tratada pelo Diretor com ele.
-- **Propaganda só no Brasil no começo:** falta o CEO confirmar (seção 7).
+- **Propaganda, quando ligar, só no Brasil** (CEO, 27/12/2026, no chat do Diretor). Fora do Brasil o jogo é grátis e sem propaganda.
+- **Site sem propaganda:** recomendação da Monetização; ⚠️ o CEO ainda não confirmou.
 - **Ligar propaganda real pede um OK próprio do CEO**, no dia. Hoje está desligada (`enabled: false`).
 
 **Como baixamos o risco sem advogado (travas fixas):**
@@ -25,7 +26,8 @@ Convenções: **[F#]** = fonte na lista do fim (consultadas em 13/11/2026, salvo
 4. App fora da categoria "Crianças" e sem "para crianças" nos textos da loja.
 5. Política de privacidade nova e formulário da loja trocados **no mesmo dia** em que a propaganda real ligar.
 6. Bloquear no painel do AdMob: apostas, álcool, namoro, política e outras categorias sensíveis.
-7. Se a loja ou o Google reclamarem: `enabled: false` e versão nova, antes de discutir.
+7. **Condição antes de ligar:** se a loja já estiver aberta em outros países, a trava por país no app do iPhone precisa **existir e estar testada**. Hoje não existe (3.6).
+8. Se a loja ou o Google reclamarem: `enabled: false` e versão nova, antes de discutir.
 
 **Riscos aceitos (continuam existindo; ninguém os confirmou):**
 
@@ -34,7 +36,7 @@ Convenções: **[F#]** = fonte na lista do fim (consultadas em 13/11/2026, salvo
 | A Apple achar que o app é "principalmente para crianças" (diretrizes 1.3 e 5.1.4) | Recusar a versão com anúncio | Trava 4; responder à revisão; se insistirem, lançar sem anúncio |
 | LGPD art. 14: consentimento dos pais para os dados que o SDK do Google coleta | Reclamação ou processo | Travas 1 e 5; dizer com clareza o que o Google coleta |
 | ECA Digital: anúncio e modo online com crianças (arts. 21, 22 e 26). ⚠️ Não analisei o texto completo | Multa (art. 35) | Travas 1 a 3; aviso de segurança no online, que já existe |
-| COPPA (EUA) e regras da Europa | Exigências de fora do Brasil | Fora do Brasil, jogo sem propaganda no começo (falta confirmar, seção 7). O modo online continua valendo lá |
+| COPPA (EUA) e regras da Europa | Exigências de fora do Brasil | Fora do Brasil, jogo sem propaganda (trava 7). O modo online continua valendo lá |
 | Imposto sobre o que o AdMob pagar | Cobrança com multa | Seção 5 |
 
 ---
@@ -162,6 +164,12 @@ Acabou a corrida → o jogador toca em "Próxima" ou "Correr de novo" → aparec
 3. Teste real em aparelho com anúncios de teste (⚠️ não tenho registro de que foi feito) e conferência do formulário da App Store.
 4. **Só para patrocinador, no futuro:** contagem central e anônima (hoje `stats()` guarda os números **no aparelho de cada jogador**; ver 4.10) e regra de prioridade (hoje o patrocinador só entra se o Google falhar).
 5. Compras ("remover anúncios"): adiado.
+
+### 3.6 Propaganda só no Brasil: como fica (código conferido em 27/12/2026)
+- **Hoje não há regra de país.** A chave `enabled` liga a propaganda para o jogo inteiro.
+- **Loja só no Brasil (situação atual):** a propaganda do app já sairia só para quem baixou na loja do Brasil, sem mexer no código.
+- **Loja aberta em outros países:** precisa da trava: ler o país da App Store do aparelho (`Storefront.countryCode`, código "BRA") [F28] e só então ligar o SDK do Google. A trava também precisa segurar o cartão próprio, que aparece quando o Google não mostra nada. Parece viável; ⚠️ **não foi feita nem testada**.
+- **Site:** não há como saber o país com segurança, por isso a recomendação é nunca ter propaganda lá. Antes de `enabled: true`, trocar `providers.web` para `[]` em `js/ads-config.js`; hoje está `['h5', 'house']` e o site ligaria junto.
 
 ---
 
@@ -302,7 +310,7 @@ Sem datas fixas: cada etapa começa quando a anterior termina. Quem faz: **CEO**
 |---|---|---|
 | 1 | Versão **sem propaganda** aprovada na App Store. ⚠️ Não conferi a situação atual da revisão | CEO + Diretor |
 | 2 | Criar a conta AdMob (Individual), cadastrar o app iOS e o bloco de intervalo; classificação G e bloqueio de categorias (passo a passo em `ANUNCIOS.md`, seção 8) | CEO |
-| 3 | Colar os IDs do iOS; `rewardedEnabled: false`; testar no iPhone com `test: true` | Diretor + CEO |
+| 3 | Colar os IDs do iOS; `rewardedEnabled: false`; site sem propaganda (`providers.web: []`, se confirmado); trava por país pronta e testada, se a loja já estiver em outros países; testar no iPhone com `test: true` | Diretor + CEO |
 | 4 | Fechar a política de privacidade nova (sem `[CONFIRMAR]`) e as respostas da App Store | Privacidade + Monetização |
 | 5 | **OK do CEO para ligar.** No mesmo dia: política nova no ar, formulário da Apple trocado, `enabled: true` e `test: false`, versão nova enviada | CEO + Diretor |
 | 6 | Medir 2 a 4 semanas: valor por mil exibições, preenchimento e quantos voltam | Monetização |
@@ -319,14 +327,10 @@ Sem datas fixas: cada etapa começa quando a anterior termina. Quem faz: **CEO**
 ---
 
 ## 7. O que o CEO já decidiu e o que falta
-**Decidido:** sem advogado; sem contador; pessoa física; só propaganda no começo; iPhone primeiro; Android adiado; patrocinador só com jogadores; propaganda real só numa atualização, depois de a versão sem propaganda ser aprovada; quer o jogo grátis no mundo todo (27/12/2026; ainda só no Brasil, abrir os países está com o Diretor).
+**Decidido:** propaganda só no Brasil; sem advogado; sem contador; pessoa física; só propaganda no começo; iPhone primeiro; Android adiado; patrocinador só com jogadores; propaganda real só numa atualização, depois de a versão sem propaganda ser aprovada; quer o jogo grátis no mundo todo (27/12/2026; ainda só no Brasil, abrir os países está com o Diretor).
 
 **Falta decidir:**
-1. **Propaganda só no Brasil no começo?** Recomendado: sim.
-   - **Hoje não dá:** a chave `enabled` liga a propaganda para o jogo inteiro; não há nenhuma regra de país no código (conferido em 27/12/2026).
-   - **Se só o Brasil estiver na loja,** a propaganda do app já fica só no Brasil, sem mexer no código.
-   - **Se abrir outros países,** precisa de uma trava nova no app do iPhone: ler o país da App Store do aparelho (`Storefront.countryCode`, código "BRA") [F28] e só então ligar o SDK do Google. Parece viável, mas ⚠️ não foi feito nem testado. A trava também precisa segurar o cartão próprio, que hoje aparece quando o Google não mostra nada.
-   - **No site** não há como saber o país com segurança: manter a propaganda do site desligada.
+1. **Site sempre sem propaganda?** Recomendado: sim (motivo na 3.6).
 2. **Portal:** CrazyGames, Poki (pede exclusividade na web aberta) ou nenhum por enquanto? Recomendado: decidir na etapa 7.
 
 ---
