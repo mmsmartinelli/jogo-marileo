@@ -6,13 +6,14 @@ Convenções: **[F#]** = fonte na lista do fim (consultadas em 13/11/2026, salvo
 
 ---
 
-## 0. Plano em vigor (decisões do CEO até 25/12/2026)
+## 0. Plano em vigor (decisões do CEO até 27/12/2026)
 
 - **Sem advogado e sem contador.** O CEO ouviu os riscos e assumiu.
 - **Só propaganda do Google no começo.** Compras dentro do app ficam para depois.
 - **AdMob como pessoa física.**
 - **iPhone/iPad primeiro.** O Android está adiado até o CEO retomar.
 - **Patrocinador local** só depois de ter jogadores.
+- **Quando ligar (decidido em 27/12/2026):** numa atualização, depois que a Apple aprovar a versão sem propaganda.
 - **Ligar propaganda real pede um OK próprio do CEO**, no dia. Hoje está desligada (`enabled: false`).
 
 **Como baixamos o risco sem advogado (travas fixas):**
@@ -316,12 +317,11 @@ Sem datas fixas: cada etapa começa quando a anterior termina. Quem faz: **CEO**
 ---
 
 ## 7. O que o CEO já decidiu e o que falta
-**Decidido:** sem advogado; sem contador; pessoa física; só propaganda no começo; iPhone primeiro; Android adiado; patrocinador só com jogadores.
+**Decidido:** sem advogado; sem contador; pessoa física; só propaganda no começo; iPhone primeiro; Android adiado; patrocinador só com jogadores; propaganda real só numa atualização, depois de a versão sem propaganda ser aprovada (27/12/2026).
 
 **Falta decidir:**
-1. **Quando ligar a propaganda real** (etapa 5)? Recomendado: numa atualização, depois de a versão sem propaganda estar aprovada.
-2. **Só Brasil no início?** Recomendado: sim, para não entrar nas regras dos EUA e da Europa.
-3. **Portal:** CrazyGames, Poki (pede exclusividade na web aberta) ou nenhum por enquanto? Recomendado: decidir na etapa 7.
+1. **Só Brasil no início?** Recomendado: sim, para não entrar nas regras dos EUA e da Europa.
+2. **Portal:** CrazyGames, Poki (pede exclusividade na web aberta) ou nenhum por enquanto? Recomendado: decidir na etapa 7.
 
 ---
 
