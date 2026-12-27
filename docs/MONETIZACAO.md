@@ -14,6 +14,7 @@ Convenções: **[F#]** = fonte na lista do fim (consultadas em 13/11/2026, salvo
 - **iPhone/iPad primeiro.** O Android está adiado até o CEO retomar.
 - **Patrocinador local** só depois de ter jogadores.
 - **Quando ligar (decidido em 27/12/2026):** numa atualização, depois que a Apple aprovar a versão sem propaganda.
+- **Só no Brasil no começo** (decidido em 27/12/2026).
 - **Ligar propaganda real pede um OK próprio do CEO**, no dia. Hoje está desligada (`enabled: false`).
 
 **Como baixamos o risco sem advogado (travas fixas):**
@@ -32,7 +33,7 @@ Convenções: **[F#]** = fonte na lista do fim (consultadas em 13/11/2026, salvo
 | A Apple achar que o app é "principalmente para crianças" (diretrizes 1.3 e 5.1.4) | Recusar a versão com anúncio | Trava 4; responder à revisão; se insistirem, lançar sem anúncio |
 | LGPD art. 14: consentimento dos pais para os dados que o SDK do Google coleta | Reclamação ou processo | Travas 1 e 5; dizer com clareza o que o Google coleta |
 | ECA Digital: anúncio e modo online com crianças (arts. 21, 22 e 26). ⚠️ Não analisei o texto completo | Multa (art. 35) | Travas 1 a 3; aviso de segurança no online, que já existe |
-| COPPA (EUA) e regras da Europa | Exigências de fora do Brasil | Distribuir só no Brasil no início (recomendado; falta o OK, seção 7) |
+| COPPA (EUA) e regras da Europa | Exigências de fora do Brasil | Distribuir só no Brasil no começo (decidido); conferir na App Store que só o Brasil está marcado |
 | Imposto sobre o que o AdMob pagar | Cobrança com multa | Seção 5 |
 
 ---
@@ -60,7 +61,7 @@ Convenções: **[F#]** = fonte na lista do fim (consultadas em 13/11/2026, salvo
 - **App Store:** categoria "Crianças" não pode ter anúncio de terceiros; apps "principalmente para crianças" também não devem (diretrizes 1.3 e 5.1.4) — por isso a decisão já tomada: jogo "para toda a família", 4+, fora de Kids (`docs/ANUNCIOS.md`, seção 6). ⚠️ Se um anúncio de patrocinador local conta como "de terceiros" para a Apple, não sabemos; por isso nenhum patrocinador entra no app sem perguntar antes ao suporte da Apple.
 - **LGPD, art. 14:** dado de criança só "em seu melhor interesse"; consentimento específico de um dos pais; não condicionar o jogo a dar mais dados que o estritamente necessário [F12]. Hoje o jogo não coleta nada seu; o SDK do Google coleta o que está na seção 6 de `ANUNCIOS.md`.
 - **ECA Digital (Lei 15.211/2025), em vigor desde 17/03/2026** [F11]: proíbe perfilar criança para publicidade (art. 22 e 26), proíbe caixas de recompensa (art. 20), exige que jogos com interação entre usuários limitem essas funções por padrão e assegurem consentimento dos pais (art. 21); multa até 10% do faturamento do grupo no Brasil, limitada a R$ 50 milhões por infração (art. 35). Nossos anúncios são sem personalização — bom — mas o **modo online** (sala de até 8 amigos) é tratado no art. 21 (⚠️ não analisei o texto completo; risco aceito, seção 0).
-- **COPPA (EUA, menores de 13):** regra revisada, prazo geral de adequação terminou em 22/04/2026 [F13]. Só importa se publicarmos nas lojas dos EUA. **Recomendado: distribuir só no Brasil no início (seção 7).**
+- **COPPA (EUA, menores de 13):** regra revisada, prazo geral de adequação terminou em 22/04/2026 [F13]. Só importa se publicarmos nas lojas dos EUA. **Decidido: só no Brasil no começo.**
 - **Publicidade infantil no Brasil:** CDC art. 37 §2º (abusiva a publicidade que se aproveita da falta de julgamento da criança) e Resolução 163/2014 do Conanda (seção 4) [F9][F10].
 
 ### 2.1 Anúncio depois de cada fase (Google AdMob nos apps, AdSense H5 no site)
@@ -317,11 +318,10 @@ Sem datas fixas: cada etapa começa quando a anterior termina. Quem faz: **CEO**
 ---
 
 ## 7. O que o CEO já decidiu e o que falta
-**Decidido:** sem advogado; sem contador; pessoa física; só propaganda no começo; iPhone primeiro; Android adiado; patrocinador só com jogadores; propaganda real só numa atualização, depois de a versão sem propaganda ser aprovada (27/12/2026).
+**Decidido:** sem advogado; sem contador; pessoa física; só propaganda no começo; iPhone primeiro; Android adiado; patrocinador só com jogadores; propaganda real só numa atualização, depois de a versão sem propaganda ser aprovada; só no Brasil no começo (27/12/2026).
 
 **Falta decidir:**
-1. **Só Brasil no início?** Recomendado: sim, para não entrar nas regras dos EUA e da Europa.
-2. **Portal:** CrazyGames, Poki (pede exclusividade na web aberta) ou nenhum por enquanto? Recomendado: decidir na etapa 7.
+1. **Portal:** CrazyGames, Poki (pede exclusividade na web aberta) ou nenhum por enquanto? Recomendado: decidir na etapa 7.
 
 ---
 
