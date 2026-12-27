@@ -80,7 +80,7 @@ export const ADS_CONFIG = {
     countdown: 5,          // segundos até aparecer o botão "Continuar"
     maxMs: 60000,          // fecha sozinho depois disso (segurança)
     gateHoldMs: 3000,      // tempo segurando o botão no "portão dos pais"
-    sponsorLabel: '',      // vazio = Patrocinado ou Sponsored, conforme o idioma (js/textos.js)
+    sponsorLabel: 'Patrocinado',
   },
 
   // Cada campanha:
