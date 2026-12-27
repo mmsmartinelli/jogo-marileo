@@ -19,7 +19,7 @@ export const ADS_CONFIG = {
   skipFirstRace: true,     // nenhum anúncio depois da 1ª corrida da sessão
   maxPerSession: 8,        // máximo de anúncios por sessão (0 = sem limite)
   skipOnline: true,        // sem anúncio em salas online (os outros jogadores estão esperando)
-  rewardedEnabled: true,   // permite o "assista e ganhe" (só quando o jogador escolhe)
+  rewardedEnabled: false,  // "assista e ganhe" DESLIGADO (decisão do CEO, 27/12/2026); o jogo não tem esse botão
   // O jogador que "remover anúncios" (compra futura) grava localStorage 'marileo_noads' = '1'.
 
   // ===== PLATAFORMA =====
@@ -33,7 +33,7 @@ export const ADS_CONFIG = {
     native: ['native', 'house'],
     crazygames: ['crazygames'],   // portais proíbem anúncio próprio misturado
     poki: ['poki'],
-    web: ['h5', 'house'],
+    web: [],                      // decisão do CEO (27/12/2026): o site é sempre SEM propaganda, nem de patrocinador
   },
 
   // ===== TEMPOS DE SEGURANÇA (nada trava o jogo) =====
@@ -65,7 +65,7 @@ export const ADS_CONFIG = {
     // Com `enabled: true` o jogo avisa o app (ads.init) e só então o app liga o SDK do Google.
     // Com `test: true` (ou numa versão de desenvolvimento) o app usa SEMPRE os blocos de teste
     // do Google, mesmo que os IDs reais já estejam colocados.
-    // Para mostrar anúncios SÓ nos apps (e nada no site): providers.web: [] (ou ['house']).
+    // O site fica sem anúncio porque providers.web é [] (ver acima).
     // IDs de TESTE oficiais do Google, só para referência:
     testIds: {
       androidInterstitial: 'ca-app-pub-3940256099942544/1033173712',
