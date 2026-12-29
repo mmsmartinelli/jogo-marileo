@@ -9,6 +9,8 @@
 6. Custo por download no Google Ads, iPhone, Brasil: **não sei**. Só achei referência de outra fonte: de R$ 4,29 a R$ 17,97.
 7. A partir de 01/01/2027, cada R$ 100 em anúncio deve custar perto de **R$ 114,60**.
 
+> **Decidido em 29/12/2026:** só o quadro próprio por 30 dias, gasto zero. O resto está parado (ver "Decisão do Marcos").
+>
 > É só plano. Nenhuma conta criada, nenhum gasto, nenhum anúncio ligado. Fontes no fim, lidas em 29/12/2026. "⚠️" = não consegui confirmar.
 
 ---
@@ -82,7 +84,7 @@ Ponto de partida do Race Cities (STATUS, 10/12 a 18/12): 304 impressões na loja
 
 ### Como medir sem rastrear
 1. **Link de campanha da Apple** (melhor opção): um link da loja com um código por lugar. A Apple mostra visitas e primeiros downloads de cada código, a partir de 5 no período; vale o download em até 24 h [C1]. A página não pede nada dentro do jogo.
-   - Serve para o quadro próprio, o site e o Instagram. Um código para cada: `quadro-harbor`, `quadro-kart`, `site`.
+   - Serve para o quadro próprio, o site e o Instagram. Códigos do quadro: `quadro-kart`, `quadro-harbor` e `quadro-funpark`.
    - ⚠️ Não achei se a campanha de app do Google aceita esse link.
 2. **Antes e depois:** anotar os downloads por país no App Store Connect 14 dias antes e comparar durante o teste. É simples, mas não prova de onde veio cada um.
 3. **AdAttributionKit**, da Apple: conta instalação de anúncio sem o aviso de rastreamento [C2]. Quem usa é a rede de anúncios, então depende da montagem com o Google.
@@ -146,10 +148,11 @@ O **teto é o total que sai do bolso**, já com os 14,6% de acréscimos. As faix
 3. Se quiser pagar: comparar Apple Ads e Google Ads e escolher **um** teste com teto.
 4. AdMob só quando a decisão for ligar propaganda de verdade.
 
-## Decisão do Marcos (sem pressa)
-- **A (recomendada):** só o quadro próprio com link da Apple por 30 dias, gasto zero.
-- **B:** preparar um teste no Apple Ads com teto de R$ 150, sem gastar ainda.
-- **C:** preparar o Google Ads com teto de R$ 450, aceitando pôr o medidor no Harbor e mudar a privacidade.
+## Decisão do Marcos (29/12/2026, no chat do Diretor: "2. a")
+- **Escolhido:** só o quadro próprio, com o link de campanha da Apple, por **30 dias** e gasto zero.
+- **Quando começa a contar:** no dia em que a primeira versão com o quadro estiver na loja, não em 29/12. Data de início: _a preencher_.
+- **Códigos combinados:** `quadro-kart`, `quadro-harbor` e `quadro-funpark`.
+- **Parados:** Apple Ads, Google Ads e campanha no AdMob. Voltar a qualquer um pede nova decisão dele.
 
 ---
 
